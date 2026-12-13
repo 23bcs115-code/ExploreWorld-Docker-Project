@@ -1,0 +1,92 @@
+{% set current_endpoint = request.endpoint %}
+<footer class="site-footer">
+  <div class="container site-footer__grid">
+    <div>
+      <p class="footer-brand__name">Explore the World</p>
+      <p class="footer-brand__tagline">Discover. Travel. Explore.</p>
+      <p class="footer-brand__desc">
+        Explore the World is a travel information and inspiration website
+        created to help travellers discover popular destinations, explore
+        photography, and compare holiday packages.
+      </p>
+      <div class="footer-socials" aria-hidden="true">
+        <span class="footer-socials__item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="17.5" cy="6.5" r="1" />
+          </svg>
+        </span>
+        <span class="footer-socials__item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <path d="M2 12h20" />
+            <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+          </svg>
+        </span>
+        <span class="footer-socials__item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+            <polyline points="22,6 12,13 2,6" />
+          </svg>
+        </span>
+      </div>
+    </div>
+
+    <div>
+      <h2 class="footer-col__title">Navigation</h2>
+      <ul class="footer-links">
+        <li>
+          <a href="{{ url_for('main.home') }}" {% if current_endpoint == 'main.home' %}aria-current="page"{% endif %}>Home</a>
+        </li>
+        <li>
+          <a href="{{ url_for('main.destinations') }}" {% if current_endpoint == 'main.destinations' %}aria-current="page"{% endif %}>Destinations</a>
+        </li>
+        <li>
+          <a href="{{ url_for('main.gallery') }}" {% if current_endpoint == 'main.gallery' %}aria-current="page"{% endif %}>Gallery</a>
+        </li>
+        <li>
+          <a href="{{ url_for('main.packages') }}" {% if current_endpoint == 'main.packages' %}aria-current="page"{% endif %}>Packages</a>
+        </li>
+        <li>
+          <a href="{{ url_for('main.contact') }}" {% if current_endpoint == 'main.contact' %}aria-current="page"{% endif %}>Contact</a>
+        </li>
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="footer-col__title">Featured Places</h2>
+      <ul class="footer-links">
+        <li><a href="{{ url_for('main.destinations') }}#paris">Paris, France</a></li>
+        <li><a href="{{ url_for('main.destinations') }}#bali">Bali, Indonesia</a></li>
+        <li><a href="{{ url_for('main.destinations') }}#switzerland">Switzerland</a></li>
+        <li><a href="{{ url_for('main.destinations') }}#agra">Agra, India</a></li>
+        <li><a href="{{ url_for('main.destinations') }}#tokyo">Tokyo, Japan</a></li>
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="footer-col__title">Contact Details</h2>
+      <address class="footer-contact">
+        <span>
+          Email:
+          <a href="mailto:exploretheworld@example.com">exploretheworld@example.com</a>
+        </span>
+        <span>
+          Phone:
+          <a href="tel:+918888888888">+91 88888 88888</a>
+        </span>
+        <span>
+          <a href="{{ url_for('main.contact') }}">Send an Enquiry &rarr;</a>
+        </span>
+      </address>
+    </div>
+  </div>
+
+  <div class="site-footer__bottom">
+    <div class="container site-footer__bottom-inner">
+      <p>&copy; 2026 Explore the World. All Rights Reserved.</p>
+      <p>Discover. Travel. Explore.</p>
+    </div>
+  </div>
+</footer>

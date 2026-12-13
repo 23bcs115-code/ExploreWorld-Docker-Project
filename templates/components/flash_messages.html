@@ -1,0 +1,19 @@
+{% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <div class="flash-stack">
+      {% for category, message in messages %}
+        <div
+          class="flash-message {{ category }}"
+          role="{{ 'alert' if category == 'error' else 'status' }}"
+        >
+          <div class="flash-message__body">
+            <span class="flash-message__label">
+              {{ 'Notice:' if category == 'error' else 'Confirmed:' }}
+            </span>
+            <span>{{ message }}</span>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+{% endwith %}
