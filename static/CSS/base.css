@@ -1,0 +1,360 @@
+/* ==========================================================================
+   Explore the World — Luxury Travel Editorial Design System
+   ========================================================================== */
+
+:root {
+  /* Color Palette */
+  --color-forest: #142C35;
+  --color-forest-deep: #0D1F26;
+  --color-forest-soft: #1E3E4B;
+  --color-ivory: #F8F6F0;
+  --color-beige: #EAE3D6;
+  --color-beige-soft: #F2EDE3;
+  --color-gold: #C6A46A;
+  --color-gold-light: #E2C99B;
+  --color-gold-dark: #856328;
+  --color-sage: #A5B3A0;
+  --color-sage-soft: #EEF2EC;
+  --color-charcoal: #252B2D;
+  --color-muted: #525C5F;
+  --color-white: #FFFFFF;
+  --color-border: #DCD3C4;
+  --color-border-strong: #C2B59E;
+
+  /* Feedback Colors */
+  --color-success: #1E5631;
+  --color-success-bg: #EEF6F0;
+  --color-success-border: #B4D6BD;
+  --color-error: #9B2C2C;
+  --color-error-bg: #FDF2F2;
+  --color-error-border: #E8B4B4;
+
+  /* Typography */
+  --font-serif: "Cormorant Garamond", "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Manrope", "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  /* Fluid Type Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.125rem;
+  --text-lg: clamp(1.25rem, 1.1rem + 0.55vw, 1.55rem);
+  --text-xl: clamp(1.7rem, 1.35rem + 1.3vw, 2.4rem);
+  --text-2xl: clamp(2.1rem, 1.45rem + 2.4vw, 3.35rem);
+  --text-display: clamp(2.35rem, 1.4rem + 3.8vw, 4.75rem);
+
+  /* Layout & Spacing */
+  --container-max: 1240px;
+  --container-narrow: 880px;
+  --gutter: clamp(1rem, 4vw, 3rem);
+  --section-space: clamp(3.5rem, 7vw, 6.75rem);
+
+  /* Architectural Radii & Elevation */
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-pill: 999px;
+
+  --shadow-sm: 0 2px 10px rgb(20 44 53 / 4%);
+  --shadow-md: 0 12px 30px rgb(20 44 53 / 7%);
+  --shadow-lg: 0 24px 56px rgb(13 31 38 / 16%);
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 200ms;
+  --duration-base: 320ms;
+  --duration-slow: 680ms;
+}
+
+/* Reset & Document Foundation */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 100%;
+  scrollbar-gutter: stable;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  min-block-size: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-ivory);
+  color: var(--color-charcoal);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.68;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+img,
+picture,
+svg {
+  display: block;
+  max-inline-size: 100%;
+}
+
+img {
+  block-size: auto;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* Typography Hierarchy */
+h1,
+h2,
+h3,
+h4 {
+  margin-block: 0 0.45em;
+  font-family: var(--font-serif);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
+  color: var(--color-forest);
+}
+
+h1 {
+  font-size: var(--text-2xl);
+}
+
+h2 {
+  font-size: var(--text-xl);
+}
+
+h3 {
+  font-size: var(--text-lg);
+}
+
+p {
+  margin-block: 0 1rem;
+  color: var(--color-charcoal);
+  overflow-wrap: break-word;
+}
+
+p:last-child {
+  margin-block-end: 0;
+}
+
+a {
+  color: var(--color-forest);
+  text-underline-offset: 0.22em;
+  transition: color var(--duration-fast) ease;
+}
+
+a:hover {
+  color: var(--color-gold-dark);
+}
+
+.serif-italic {
+  font-style: italic;
+  font-weight: 500;
+}
+
+/* Accessible Focus & Skip Link */
+:focus-visible {
+  outline: 3px solid var(--color-gold-dark);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: fixed;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 200;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--color-forest);
+  color: var(--color-ivory);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: var(--shadow-md);
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Layout Containers & Section Helpers */
+.container {
+  inline-size: min(var(--container-max), calc(100% - (var(--gutter) * 2)));
+  margin-inline: auto;
+}
+
+.container--narrow {
+  inline-size: min(var(--container-narrow), calc(100% - (var(--gutter) * 2)));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: var(--section-space);
+}
+
+.section--beige {
+  background-color: var(--color-beige-soft);
+  border-block: 1px solid var(--color-border);
+}
+
+.section--forest {
+  background-color: var(--color-forest);
+  color: var(--color-ivory);
+}
+
+/* Editorial Eyebrows & Section Headers */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-block-end: 0.85rem;
+  color: var(--color-gold-dark);
+  font-family: var(--font-sans);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: "";
+  inline-size: 1.75rem;
+  block-size: 1px;
+  background-color: currentColor;
+}
+
+.eyebrow--light {
+  color: var(--color-gold-light);
+}
+
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem 2rem;
+  margin-block-end: clamp(2rem, 4.5vw, 3.25rem);
+  padding-block-end: 1.25rem;
+  border-block-end: 1px solid var(--color-border);
+}
+
+.section-header__copy {
+  max-inline-size: 42rem;
+}
+
+.section-header__copy h2 {
+  margin-block-end: 0.45rem;
+}
+
+.section-header__lead {
+  color: var(--color-muted);
+  font-size: clamp(0.98rem, 0.94rem + 0.25vw, 1.1rem);
+  line-height: 1.65;
+}
+
+/* Image Crop Utility (removes lower edge watermark cleanly) */
+.img-crop-top {
+  object-position: center top;
+  transform: scale(1.18);
+  transform-origin: center top;
+}
+
+/* Scroll Reveal & Stagger System (Reduced-Motion Safe) */
+@media (prefers-reduced-motion: no-preference) {
+  .js-reveal .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition:
+      opacity var(--duration-slow) var(--ease-editorial),
+      transform var(--duration-slow) var(--ease-editorial);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  .js-reveal .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  .js-reveal .reveal-media img {
+    transform: scale(1.06);
+    transition: transform 900ms var(--ease-editorial);
+  }
+
+  .js-reveal .reveal-media.is-visible img {
+    transform: scale(1);
+  }
+
+  .js-reveal .reveal-media.is-visible img.img-crop-top {
+    transform: scale(1.18);
+  }
+}
+
+/* Back-to-top Utility */
+.back-to-top {
+  position: fixed;
+  inset-block-end: 1.5rem;
+  inset-inline-end: 1.5rem;
+  z-index: 40;
+  display: inline-grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border: 1px solid var(--color-gold);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-forest);
+  color: var(--color-ivory);
+  cursor: pointer;
+  box-shadow: var(--shadow-md);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition:
+    opacity var(--duration-base) ease,
+    transform var(--duration-base) ease,
+    visibility var(--duration-base) ease,
+    background-color var(--duration-fast) ease;
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.back-to-top:hover {
+  background-color: var(--color-forest-soft);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back-to-top {
+    transform: none;
+    transition: opacity var(--duration-fast) ease;
+  }
+}
