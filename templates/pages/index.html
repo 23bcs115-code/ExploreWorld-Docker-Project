@@ -1,172 +1,583 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+{% extends "base.html" %}
 
-    <title>Explore the World - Travel Information Website</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='CSS/index.css') }}">
-  </head>
+{% block title %}Explore the World — Discover. Travel. Explore.{% endblock %}
+{% block meta_description %}Discover extraordinary destinations, travel inspiration, photography, and holiday packages around the world with Explore the World.{% endblock %}
 
-  <body>
-    <!-- Website Header -->
-    <header>
-      <h1>Explore the World</h1>
-      <p><strong>Discover. Travel. Explore.</strong></p>
+{% block page_css %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/pages/home.css') }}" />
+{% endblock %}
 
-      <!-- Navigation Menu -->
-      <nav aria-label="Main Navigation">
-        <a href="{{ url_for('main.home') }}">Home</a> |
-        <a href="{{ url_for('main.destinations') }}">Destinations</a> |
-        <a href="{{ url_for('main.gallery') }}">Gallery</a> |
-        <a href="{{ url_for('main.packages') }}">Packages</a> |
-        <a href="{{ url_for('main.contact') }}">Contact</a>
-      </nav>
-    </header>
+{% block content %}
+  <!-- 1. Editorial Hero Cover -->
+  <section class="hero-home" aria-labelledby="hero-title">
+    <div class="hero-home__media">
+      <img
+        class="hero-home__img"
+        src="{{ url_for('static', filename='images/home-banner.png') }}"
+        alt="Tropical coastal bay framed by lush green mountains and golden sunset light"
+        width="1600"
+        height="900"
+        fetchpriority="high"
+      />
+      <div class="hero-home__scrim" aria-hidden="true"></div>
+    </div>
 
-    <hr />
+    <div class="container hero-home__content">
+      <div class="hero-home__layout">
+        <div class="hero-home__panel">
+          <span class="eyebrow eyebrow--light">Discover. Travel. Explore.</span>
+          <h1 class="hero-home__title" id="hero-title">
+            Explore <em class="serif-italic">Beyond Limits.</em>
+          </h1>
+          <p class="hero-home__subtitle">
+            Discover extraordinary destinations, unforgettable experiences, and the
+            beauty of travelling around the world.
+          </p>
+          <div class="hero-home__actions">
+            <a class="btn btn--gold" href="{{ url_for('main.destinations') }}">
+              Explore Destinations
+            </a>
+            <a class="btn btn--outline-light" href="{{ url_for('main.packages') }}">
+              Plan Your Trip
+            </a>
+          </div>
+        </div>
 
-    <main>
-      <!-- Main Welcome Section -->
-      <section>
-        <figure>
+        <aside class="hero-dispatch" aria-label="Curated destination index">
+          <p class="hero-dispatch__eyebrow">Global Dispatch</p>
+          <ol class="hero-dispatch__list">
+            <li>
+              <a href="{{ url_for('main.destinations') }}#paris">
+                <span class="hero-dispatch__num">01</span>
+                <span class="hero-dispatch__place">Paris, France</span>
+                <span class="hero-dispatch__arrow" aria-hidden="true">&rarr;</span>
+              </a>
+            </li>
+            <li>
+              <a href="{{ url_for('main.destinations') }}#bali">
+                <span class="hero-dispatch__num">02</span>
+                <span class="hero-dispatch__place">Bali, Indonesia</span>
+                <span class="hero-dispatch__arrow" aria-hidden="true">&rarr;</span>
+              </a>
+            </li>
+            <li>
+              <a href="{{ url_for('main.destinations') }}#switzerland">
+                <span class="hero-dispatch__num">03</span>
+                <span class="hero-dispatch__place">Switzerland</span>
+                <span class="hero-dispatch__arrow" aria-hidden="true">&rarr;</span>
+              </a>
+            </li>
+            <li>
+              <a href="{{ url_for('main.destinations') }}#agra">
+                <span class="hero-dispatch__num">04</span>
+                <span class="hero-dispatch__place">Agra, India</span>
+                <span class="hero-dispatch__arrow" aria-hidden="true">&rarr;</span>
+              </a>
+            </li>
+            <li>
+              <a href="{{ url_for('main.destinations') }}#tokyo">
+                <span class="hero-dispatch__num">05</span>
+                <span class="hero-dispatch__place">Tokyo, Japan</span>
+                <span class="hero-dispatch__arrow" aria-hidden="true">&rarr;</span>
+              </a>
+            </li>
+          </ol>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Welcome / Editorial Introduction -->
+  <section class="section" aria-labelledby="welcome-title">
+    <div class="container intro-grid">
+      <div class="intro-copy reveal">
+        <span class="eyebrow">Welcome to Explore the World</span>
+        <h2 id="welcome-title">Every Journey Opens a New Perspective</h2>
+        <blockquote class="intro-quote">
+          “Travelling opens the door to new experiences, different cultures, and
+          unforgettable memories. Every journey gives us an opportunity to
+          discover something new.”
+        </blockquote>
+        <p class="intro-copy__body">
+          Explore the World is a travel information and inspiration website
+          created to help travellers discover popular places, explore travel
+          photographs, and learn about holiday packages from different
+          destinations.
+        </p>
+        <a class="text-link" href="{{ url_for('main.destinations') }}">
+          Begin with Our Destination Guide &rarr;
+        </a>
+      </div>
+
+      <figure class="intro-frame reveal">
+        <div class="intro-frame__media reveal-media">
           <img
-            src="{{ url_for('static', filename='images/home-banner.png') }}"
-            alt="Beautiful tropical landscape with mountains and ocean"
-            width="1000"
+            src="{{ url_for('static', filename='images/bali.jpg') }}"
+            alt="Ulun Danu Beratan temple reflected in calm mountain lake waters in Bali"
+            width="960"
+            height="720"
+            loading="lazy"
           />
+        </div>
+        <figcaption class="intro-frame__caption">
+          Lake Beratan, Bali — Quiet Reflection &amp; Cultural Heritage
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 3. Featured Destinations -->
+  <section class="section section--beige" aria-labelledby="featured-dest-title">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-header__copy">
+          <span class="eyebrow">Featured Destinations</span>
+          <h2 id="featured-dest-title">Remarkable Places Across the Globe</h2>
+          <p class="section-header__lead">
+            Discover fascinating tourist destinations, famous attractions, and
+            timeless landscapes across five unforgettable regions.
+          </p>
+        </div>
+        <a class="text-link" href="{{ url_for('main.destinations') }}">
+          View All Destinations &rarr;
+        </a>
+      </div>
+
+      <div class="featured-spread">
+        <article class="editorial-card dest-lead reveal">
+          <div class="dest-lead__media reveal-media">
+            <img
+              src="{{ url_for('static', filename='images/paris.jpg') }}"
+              alt="Eiffel Tower rising above Paris at golden hour"
+              width="900"
+              height="600"
+              loading="lazy"
+            />
+          </div>
+          <div class="dest-lead__body">
+            <p class="dest-preview__meta">01 · Western Europe · City &amp; Culture</p>
+            <h3 class="dest-lead__title">Paris, France</h3>
+            <p class="dest-preview__desc">
+              Discover the Eiffel Tower, elegant boulevards, and world-renowned
+              art and architecture in the City of Light.
+            </p>
+            <p class="dest-lead__notes">Landmarks · Art &amp; Architecture · Cuisine</p>
+            <div class="dest-preview__footer">
+              <a class="text-link" href="{{ url_for('main.destinations') }}#paris">
+                Explore Paris &rarr;
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <div class="featured-subgrid">
+          <article class="editorial-card dest-preview reveal" style="--reveal-delay: 60ms;">
+            <div class="dest-preview__media reveal-media">
+              <img
+                src="{{ url_for('static', filename='images/switzerland.jpg') }}"
+                alt="Snow-covered Alpine village street in Switzerland"
+                width="800"
+                height="500"
+                loading="lazy"
+              />
+            </div>
+            <div class="dest-preview__body">
+              <p class="dest-preview__meta">02 · Central Europe · Alpine</p>
+              <h3 class="dest-preview__title">Switzerland</h3>
+              <p class="dest-preview__desc">
+                Take in dramatic Alpine peaks, pristine lakes, and scenic villages
+                in a landscape made for exploration.
+              </p>
+              <div class="dest-preview__footer">
+                <a class="text-link" href="{{ url_for('main.destinations') }}#switzerland">
+                  Explore Switzerland &rarr;
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="editorial-card dest-preview reveal" style="--reveal-delay: 120ms;">
+            <div class="dest-preview__media reveal-media">
+              <img
+                src="{{ url_for('static', filename='images/bali.jpg') }}"
+                alt="Temple by tranquil lake waters in Bali, Indonesia"
+                width="800"
+                height="500"
+                loading="lazy"
+              />
+            </div>
+            <div class="dest-preview__body">
+              <p class="dest-preview__meta">03 · Southeast Asia · Island</p>
+              <h3 class="dest-preview__title">Bali, Indonesia</h3>
+              <p class="dest-preview__desc">
+                Unwind among tropical beaches, peaceful temples, and lush
+                landscapes on Indonesia's beloved island.
+              </p>
+              <div class="dest-preview__footer">
+                <a class="text-link" href="{{ url_for('main.destinations') }}#bali">
+                  Explore Bali &rarr;
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="editorial-card dest-preview reveal" style="--reveal-delay: 60ms;">
+            <div class="dest-preview__media reveal-media">
+              <img
+                src="{{ url_for('static', filename='images/agra.jpg') }}"
+                alt="Taj Mahal reflected in the gardens of Agra, India"
+                width="800"
+                height="500"
+                loading="lazy"
+              />
+            </div>
+            <div class="dest-preview__body">
+              <p class="dest-preview__meta">04 · South Asia · Heritage</p>
+              <h3 class="dest-preview__title">Agra, India</h3>
+              <p class="dest-preview__desc">
+                Visit the magnificent Taj Mahal and experience the rich history
+                and architectural heritage of Agra.
+              </p>
+              <div class="dest-preview__footer">
+                <a class="text-link" href="{{ url_for('main.destinations') }}#agra">
+                  Explore Agra &rarr;
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <article class="editorial-card dest-preview reveal" style="--reveal-delay: 120ms;">
+            <div class="dest-preview__media reveal-media">
+              <img
+                src="{{ url_for('static', filename='images/tokyo.jpg') }}"
+                alt="Illuminated traditional pagoda in Tokyo at night"
+                width="800"
+                height="500"
+                loading="lazy"
+              />
+            </div>
+            <div class="dest-preview__body">
+              <p class="dest-preview__meta">05 · East Asia · Urban</p>
+              <h3 class="dest-preview__title">Tokyo, Japan</h3>
+              <p class="dest-preview__desc">
+                Experience a dynamic city where contemporary neighborhoods meet
+                traditional culture and local cuisine.
+              </p>
+              <div class="dest-preview__footer">
+                <a class="text-link" href="{{ url_for('main.destinations') }}#tokyo">
+                  Explore Tokyo &rarr;
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Why Travel With Us — Editorial Manifesto -->
+  <section class="section" aria-labelledby="why-travel-title">
+    <div class="container manifesto-grid">
+      <div class="manifesto-aside reveal">
+        <span class="eyebrow">Why Travel</span>
+        <h2 id="why-travel-title">Discover What Awaits You</h2>
+        <p class="manifesto-aside__lead">
+          From vibrant traditions to tranquil horizons, meaningful travel leaves
+          a lasting imprint on how we see the world.
+        </p>
+        <a class="btn btn--outline" href="{{ url_for('main.gallery') }}">
+          Explore Travel Gallery
+        </a>
+      </div>
+
+      <ol class="manifesto-list">
+        <li class="manifesto-row reveal">
+          <span class="manifesto-row__num" aria-hidden="true">01</span>
+          <div class="manifesto-row__content">
+            <h3 class="manifesto-row__title">Cultures &amp; Traditions</h3>
+            <p class="manifesto-row__text">
+              Discover new cultures and traditions across historic cities, local
+              markets, and heritage landmarks.
+            </p>
+          </div>
+        </li>
+
+        <li class="manifesto-row reveal" style="--reveal-delay: 50ms;">
+          <span class="manifesto-row__num" aria-hidden="true">02</span>
+          <div class="manifesto-row__content">
+            <h3 class="manifesto-row__title">Scenic Landscapes</h3>
+            <p class="manifesto-row__text">
+              Experience beautiful places and landscapes from snow-dusted valleys
+              to serene tropical backwaters.
+            </p>
+          </div>
+        </li>
+
+        <li class="manifesto-row reveal" style="--reveal-delay: 100ms;">
+          <span class="manifesto-row__num" aria-hidden="true">03</span>
+          <div class="manifesto-row__content">
+            <h3 class="manifesto-row__title">Curious Learning</h3>
+            <p class="manifesto-row__text">
+              Learn new things through different experiences, regional cuisine, and
+              guided cultural exploration.
+            </p>
+          </div>
+        </li>
+
+        <li class="manifesto-row reveal" style="--reveal-delay: 150ms;">
+          <span class="manifesto-row__num" aria-hidden="true">04</span>
+          <div class="manifesto-row__content">
+            <h3 class="manifesto-row__title">Lasting Memories</h3>
+            <p class="manifesto-row__text">
+              Create unforgettable memories shared with companions or discovered on
+              reflective solo journeys.
+            </p>
+          </div>
+        </li>
+
+        <li class="manifesto-row reveal" style="--reveal-delay: 200ms;">
+          <span class="manifesto-row__num" aria-hidden="true">05</span>
+          <div class="manifesto-row__content">
+            <h3 class="manifesto-row__title">New Adventures</h3>
+            <p class="manifesto-row__text">
+              Make every journey a new adventure with thoughtfully paced
+              itineraries and inspiring routes.
+            </p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 5. Explore Our Travel Gallery -->
+  <section class="section section--beige" aria-labelledby="gallery-preview-title">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-header__copy">
+          <span class="eyebrow">Travel Inspiration</span>
+          <h2 id="gallery-preview-title">Explore Our Travel Gallery</h2>
+          <p class="section-header__lead">
+            Explore memorable captures from iconic heritage monuments, alpine
+            valleys, and tranquil coastal waters.
+          </p>
+        </div>
+        <a class="text-link" href="{{ url_for('main.gallery') }}">
+          View Travel Gallery &rarr;
+        </a>
+      </div>
+
+      <div class="gallery-mosaic">
+        <figure class="mosaic-tile mosaic-tile--wide reveal">
+          <div class="mosaic-tile__media reveal-media">
+            <img
+              src="{{ url_for('static', filename='images/agra.jpg') }}"
+              alt="Taj Mahal in Agra reflected in the central pool"
+              width="760"
+              height="520"
+              loading="lazy"
+            />
+          </div>
+          <figcaption class="mosaic-tile__caption">
+            <span class="mosaic-tile__region">Heritage</span>
+            Taj Mahal, Agra
+          </figcaption>
         </figure>
 
-        <h2 align="center">Explore Beyond Limits.</h2>
+        <figure class="mosaic-tile mosaic-tile--narrow reveal" style="--reveal-delay: 70ms;">
+          <div class="mosaic-tile__media reveal-media">
+            <img
+              src="{{ url_for('static', filename='images/Jaipur.jpg') }}"
+              alt="Illuminated royal fort and reflections in Jaipur"
+              width="600"
+              height="520"
+              loading="lazy"
+            />
+          </div>
+          <figcaption class="mosaic-tile__caption">
+            <span class="mosaic-tile__region">Heritage</span>
+            Royal Heritage, Jaipur
+          </figcaption>
+        </figure>
 
-        <h3 align="center">
-          <em>Discover Your Next Adventure.</em>
-        </h3>
+        <figure class="mosaic-tile mosaic-tile--narrow reveal">
+          <div class="mosaic-tile__media reveal-media">
+            <img
+              class="img-crop-top"
+              src="{{ url_for('static', filename='images/Manali.jpg') }}"
+              alt="Snowy mountain village and Himalayan peaks in Manali"
+              width="600"
+              height="520"
+              loading="lazy"
+            />
+          </div>
+          <figcaption class="mosaic-tile__caption">
+            <span class="mosaic-tile__region">Mountains</span>
+            Himalayan Valleys, Manali
+          </figcaption>
+        </figure>
 
-        <p align="center">
-          Discover a world full of possibilities! From breathtaking landscapes
-          to vibrant cultures, find the inspiration and information you need to
-          plan your next unforgettable journey.
-        </p>
+        <figure class="mosaic-tile mosaic-tile--wide reveal" style="--reveal-delay: 70ms;">
+          <div class="mosaic-tile__media reveal-media">
+            <img
+              src="{{ url_for('static', filename='images/Kerala.jpg') }}"
+              alt="Traditional wooden houseboat on palm-lined Kerala backwaters"
+              width="760"
+              height="520"
+              loading="lazy"
+            />
+          </div>
+          <figcaption class="mosaic-tile__caption">
+            <span class="mosaic-tile__region">Beaches &amp; Lakes</span>
+            Alleppey Backwaters, Kerala
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
 
-        <p align="center">
-          <a href="{{ url_for('main.destinations') }}">Explore Destinations</a>
-          |
-          <a href="{{ url_for('main.packages') }}">Plan Your Trip</a>
-        </p>
-      </section>
-
-      <hr />
-
-      <!-- About Us -->
-      <section>
-        <h2>Welcome to Explore the World!</h2>
-
-        <p>
-          Travelling opens the door to new experiences, different cultures and
-          unforgettable memories. Every journey gives us an opportunity to
-          discover something new.
-        </p>
-
-        <p>
-          Explore the World is a travel information website created to help
-          travellers discover popular places, explore travel photographs and
-          learn about holiday packages from different destinations.
-        </p>
-      </section>
-
-      <hr />
-
-      <!-- Website Highlights -->
-      <section>
-        <h2>Discover What Awaits You</h2>
-
-        <article>
-          <h3>Explore Destinations</h3>
-          <p>
-            Discover fascinating tourist destinations, famous attractions and
-            beautiful places around the world.
+  <!-- 6. Popular Travel Packages -->
+  <section class="section" aria-labelledby="packages-preview-title">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-header__copy">
+          <span class="eyebrow">Plan Your Journey</span>
+          <h2 id="packages-preview-title">Popular Travel Packages</h2>
+          <p class="section-header__lead">
+            Explore holiday packages across India, including trip durations,
+            key highlights, and approximate pricing.
           </p>
-          <a href="{{ url_for('main.destinations') }}">Discover Destinations</a>
+        </div>
+        <a class="text-link" href="{{ url_for('main.packages') }}">
+          Compare All Packages &rarr;
+        </a>
+      </div>
+
+      <div class="packages-ledger">
+        <article class="pkg-entry reveal">
+          <div class="pkg-entry__thumb">
+            <img
+              src="{{ url_for('static', filename='images/home-banner.png') }}"
+              alt="Coastal bay at sunset representing Goa Beach Holiday"
+              width="320"
+              height="220"
+              loading="lazy"
+            />
+          </div>
+          <div class="pkg-entry__body">
+            <p class="pkg-entry__meta">Goa · 5 Days</p>
+            <h3 class="pkg-entry__title">Goa Beach Holiday</h3>
+            <p class="pkg-entry__desc">
+              Enjoy sunny beaches, old churches, water sports, and tasty seafood.
+            </p>
+          </div>
+          <div class="pkg-entry__aside">
+            <span class="pkg-entry__price">&#8377;18,000</span>
+            <span class="pkg-entry__approx">Approx.</span>
+            <a class="text-link" href="{{ url_for('main.packages') }}">Details &rarr;</a>
+          </div>
         </article>
 
-        <article>
-          <h3>Travel Inspiration</h3>
-          <p>
-            Explore beautiful travel photographs and get inspired for your next
-            adventure.
-          </p>
-          <a href="{{ url_for('main.gallery') }}">View Travel Gallery</a>
+        <article class="pkg-entry reveal" style="--reveal-delay: 60ms;">
+          <div class="pkg-entry__thumb">
+            <img
+              src="{{ url_for('static', filename='images/Kerala.jpg') }}"
+              alt="Houseboat on Kerala backwaters"
+              width="320"
+              height="220"
+              loading="lazy"
+            />
+          </div>
+          <div class="pkg-entry__body">
+            <p class="pkg-entry__meta">Kerala · 6 Days</p>
+            <h3 class="pkg-entry__title">Kerala Backwaters</h3>
+            <p class="pkg-entry__desc">
+              Relax on a houseboat, explore tea gardens, and enjoy local culture.
+            </p>
+          </div>
+          <div class="pkg-entry__aside">
+            <span class="pkg-entry__price">&#8377;25,000</span>
+            <span class="pkg-entry__approx">Approx.</span>
+            <a class="text-link" href="{{ url_for('main.packages') }}">Details &rarr;</a>
+          </div>
         </article>
 
-        <article>
-          <h3>Plan Your Journey</h3>
-          <p>
-            Explore holiday packages, trip durations and approximate travel
-            prices.
-          </p>
-          <a href="{{ url_for('main.packages') }}">Explore Packages</a>
+        <article class="pkg-entry reveal">
+          <div class="pkg-entry__thumb">
+            <img
+              class="img-crop-top"
+              src="{{ url_for('static', filename='images/Manali.jpg') }}"
+              alt="Snowy mountains in Manali"
+              width="320"
+              height="220"
+              loading="lazy"
+            />
+          </div>
+          <div class="pkg-entry__body">
+            <p class="pkg-entry__meta">Manali · 7 Days</p>
+            <h3 class="pkg-entry__title">Manali Mountain Adventure</h3>
+            <p class="pkg-entry__desc">
+              Experience snowy mountains, river rafting, and scenic valleys.
+            </p>
+          </div>
+          <div class="pkg-entry__aside">
+            <span class="pkg-entry__price">&#8377;22,000</span>
+            <span class="pkg-entry__approx">Approx.</span>
+            <a class="text-link" href="{{ url_for('main.packages') }}">Details &rarr;</a>
+          </div>
         </article>
 
-        <article>
-          <h3>Connect With Us</h3>
-          <p>
-            Have questions about travelling? Contact our team for more
-            information.
-          </p>
-          <a href="{{ url_for('main.contact') }}">Get in Touch</a>
+        <article class="pkg-entry reveal" style="--reveal-delay: 60ms;">
+          <div class="pkg-entry__thumb">
+            <img
+              src="{{ url_for('static', filename='images/Jaipur.jpg') }}"
+              alt="Royal fort in Rajasthan at twilight"
+              width="320"
+              height="220"
+              loading="lazy"
+            />
+          </div>
+          <div class="pkg-entry__body">
+            <p class="pkg-entry__meta">Rajasthan · 6 Days</p>
+            <h3 class="pkg-entry__title">Rajasthan Royal Tour</h3>
+            <p class="pkg-entry__desc">
+              Visit grand forts, palaces, desert safaris, and vibrant markets.
+            </p>
+          </div>
+          <div class="pkg-entry__aside">
+            <span class="pkg-entry__price">&#8377;28,000</span>
+            <span class="pkg-entry__approx">Approx.</span>
+            <a class="text-link" href="{{ url_for('main.packages') }}">Details &rarr;</a>
+          </div>
         </article>
-      </section>
+      </div>
 
-      <hr />
+      <p class="pkg-mini__note">
+        Note: Listed package prices are approximate and may vary by season.
+      </p>
+    </div>
+  </section>
 
-      <!-- Travel Inspiration -->
-      <section>
-        <h2>Why Travel?</h2>
-
-        <ul>
-          <li>Discover new cultures and traditions.</li>
-          <li>Experience beautiful places and landscapes.</li>
-          <li>Learn new things through different experiences.</li>
-          <li>Create unforgettable memories.</li>
-          <li>Make every journey a new adventure.</li>
-        </ul>
-      </section>
-
-      <hr />
-
-      <!-- Final Call to Action -->
-      <section>
-        <h2>Adventure Is Calling!</h2>
-
-        <p>
-          The world is waiting to be explored. Start your journey today and
-          discover experiences beyond your imagination.
-        </p>
-
-        <p>
-          <a href="{{ url_for('main.destinations') }}">Start Exploring Now</a>
-        </p>
-      </section>
-    </main>
-
-    <hr />
-
-    <!-- Website Footer -->
-    <footer>
-      <h3>Explore the World</h3>
-
-      <p>Discover. Travel. Explore.</p>
-
-      <nav aria-label="Footer Navigation">
-        <a href="{{ url_for('main.home') }}">Home</a> |
-        <a href="{{ url_for('main.destinations') }}">Destinations</a> |
-        <a href="{{ url_for('main.gallery') }}">Gallery</a> |
-        <a href="{{ url_for('main.packages') }}">Packages</a> |
-        <a href="{{ url_for('main.contact') }}">Contact</a>
-      </nav>
-
-      <p>&copy; 2026 Explore the World. All Rights Reserved.</p>
-    </footer>
-  </body>
-</html>
+  <!-- 7. Final Call-to-Action Section -->
+  <section class="section" aria-labelledby="cta-title">
+    <div class="container">
+      <div class="cta-banner reveal">
+        <div class="cta-banner__copy">
+          <span class="eyebrow eyebrow--light">Connect With Us</span>
+          <h2 class="cta-banner__title" id="cta-title">Adventure Is Calling!</h2>
+          <p class="cta-banner__text">
+            The world is waiting to be explored. Start your journey today and
+            discover experiences beyond your imagination.
+          </p>
+        </div>
+        <div class="cta-banner__actions">
+          <a class="btn btn--gold" href="{{ url_for('main.destinations') }}">
+            Start Exploring Now
+          </a>
+          <a class="btn btn--outline-light" href="{{ url_for('main.contact') }}">
+            Get in Touch
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+{% endblock %}
