@@ -16,4 +16,185 @@
     </div>
   </section>
 
+    <section class="section" aria-labelledby="gallery-collection-title">
+    <div class="container">
+      <h2 class="visually-hidden" id="gallery-collection-title">Photo Collection</h2>
+
+      <div class="gallery-toolbar">
+        <div class="filter-buttons" role="group" aria-label="Filter gallery by location type">
+          <button
+            type="button"
+            class="filter-btn active"
+            data-filter="all"
+            aria-pressed="true"
+          >
+            All Locations
+          </button>
+          <button
+            type="button"
+            class="filter-btn"
+            data-filter="heritage"
+            aria-pressed="false"
+          >
+            Heritage
+          </button>
+          <button
+            type="button"
+            class="filter-btn"
+            data-filter="mountains"
+            aria-pressed="false"
+          >
+            Mountains
+          </button>
+          <button
+            type="button"
+            class="filter-btn"
+            data-filter="beaches"
+            aria-pressed="false"
+          >
+            Beaches &amp; Lakes
+          </button>
+        </div>
+
+        <p class="gallery-count" id="gallery-count" aria-live="polite">
+          Showing 6 photographs
+        </p>
+      </div>
+
+      <div class="gallery-grid" id="gallery-grid">
+        <figure class="photo-card photo-card--wide reveal" data-category="heritage">
+          <button
+            type="button"
+            class="photo-card__trigger"
+            aria-label="Open photograph: Taj Mahal, Agra – Symbol of Eternal Love"
+          >
+            <div class="photo-card__media reveal-media">
+              <img
+                src="{{ url_for('static', filename='images/agra.jpg') }}"
+                alt="Taj Mahal in Agra reflected in tranquil water"
+                width="800"
+                height="600"
+              />
+            </div>
+          </button>
+          <figcaption class="photo-card__caption">
+            <span class="photo-card__category">Heritage</span>
+            <span class="photo-card__title">Taj Mahal, Agra – Symbol of Eternal Love</span>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card photo-card--narrow reveal" data-category="heritage" style="--reveal-delay: 70ms;">
+          <button
+            type="button"
+            class="photo-card__trigger"
+            aria-label="Open photograph: Hawa Mahal, Jaipur – The Palace of Winds"
+          >
+            <div class="photo-card__media reveal-media">
+              <img
+                src="{{ url_for('static', filename='images/Jaipur.jpg') }}"
+                alt="Heritage palace architecture in Jaipur at dusk"
+                width="800"
+                height="600"
+              />
+            </div>
+          </button>
+          <figcaption class="photo-card__caption">
+            <span class="photo-card__category">Heritage</span>
+            <span class="photo-card__title">Hawa Mahal, Jaipur – The Palace of Winds</span>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card photo-card--narrow reveal" data-category="mountains">
+          <button
+            type="button"
+            class="photo-card__trigger"
+            aria-label="Open photograph: Solang Valley, Manali – Snow-Capped Himalayas"
+          >
+            <div class="photo-card__media reveal-media">
+              <img
+                class="img-crop-top"
+                src="{{ url_for('static', filename='images/Manali.jpg') }}"
+                alt="Snowy mountains and hillside homes in Manali"
+                width="800"
+                height="600"
+              />
+            </div>
+          </button>
+          <figcaption class="photo-card__caption">
+            <span class="photo-card__category">Mountains</span>
+            <span class="photo-card__title">Solang Valley, Manali – Snow-Capped Himalayas</span>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card photo-card--wide reveal" data-category="beaches" style="--reveal-delay: 70ms;">
+          <button
+            type="button"
+            class="photo-card__trigger"
+            aria-label="Open photograph: Alleppey, Kerala – Serene Backwaters"
+          >
+            <div class="photo-card__media reveal-media">
+              <img
+                src="{{ url_for('static', filename='images/Kerala.jpg') }}"
+                alt="Traditional houseboat gliding along palm-lined Kerala backwaters"
+                width="800"
+                height="600"
+                loading="lazy"
+              />
+            </div>
+          </button>
+          <figcaption class="photo-card__caption">
+            <span class="photo-card__category">Beaches &amp; Lakes</span>
+            <span class="photo-card__title">Alleppey, Kerala – Serene Backwaters</span>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card photo-card--half reveal" data-category="beaches">
+          <button
+            type="button"
+            class="photo-card__trigger"
+            aria-label="Open photograph: Palolem Beach, Goa – Golden Sunset Views"
+          >
+            <div class="photo-card__media reveal-media">
+              <img
+                src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=900&q=80"
+                data-fallback="{{ url_for('static', filename='images/home-banner.png') }}"
+                alt="Golden sunset over a calm coastal beach in Goa"
+                width="800"
+                height="600"
+                loading="lazy"
+              />
+            </div>
+          </button>
+          <figcaption class="photo-card__caption">
+            <span class="photo-card__category">Beaches &amp; Lakes</span>
+            <span class="photo-card__title">Palolem Beach, Goa – Golden Sunset Views</span>
+          </figcaption>
+        </figure>
+
+        <figure class="photo-card photo-card--half reveal" data-category="mountains" style="--reveal-delay: 70ms;">
+          <button
+            type="button"
+            class="photo-card__trigger"
+            aria-label="Open photograph: Pangong Tso, Ladakh – Crystal Blue Waters"
+          >
+            <div class="photo-card__media reveal-media">
+              <img
+                src="https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=900&q=80"
+                data-fallback="{{ url_for('static', filename='images/switzerland.jpg') }}"
+                alt="Crystal mountain lake surrounded by high peaks in Ladakh"
+                width="800"
+                height="600"
+                loading="lazy"
+              />
+            </div>
+          </button>
+          <figcaption class="photo-card__caption">
+            <span class="photo-card__category">Mountains</span>
+            <span class="photo-card__title">Pangong Tso, Ladakh – Crystal Blue Waters</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
   {% endblock %}
