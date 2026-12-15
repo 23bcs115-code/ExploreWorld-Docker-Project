@@ -22,4 +22,236 @@
     </div>
   </section>
 
+  <section class="section" aria-labelledby="package-highlights-title">
+    <div class="container">
+      <div class="pricing-note reveal">
+        <p>
+          <strong>Seasonal Pricing Note:</strong> Prices shown below are
+          approximate and may vary by season.
+        </p>
+        <a class="text-link" href="{{ url_for('main.contact') }}">
+          Ask Our Team About Dates &rarr;
+        </a>
+      </div>
+
+      <h2 class="visually-hidden" id="package-highlights-title">Featured Holiday Packages</h2>
+
+      <div class="packages-grid">
+        <article class="editorial-card package-card reveal">
+          <div class="package-card__media reveal-media">
+            <img
+              src="{{ url_for('static', filename='images/home-banner.png') }}"
+              alt="Golden coastal bay and tropical palms representing Goa Beach Holiday"
+              width="800"
+              height="450"
+            />
+            <span class="package-card__duration">5 Days</span>
+          </div>
+          <div class="package-card__body">
+            <div class="package-card__header">
+              <span class="package-card__dest">Goa</span>
+              <span class="package-card__price">
+                &#8377;18,000
+                <span class="package-card__price-note">Approx.</span>
+              </span>
+            </div>
+            <h3 class="package-card__title">Goa Beach Holiday</h3>
+            <p class="package-card__desc">
+              Enjoy sunny beaches, old churches, water sports, and tasty seafood
+              along India's vibrant western coast.
+            </p>
+            <ul class="package-card__highlights">
+              <li>Beach resort accommodation</li>
+              <li>Guided heritage &amp; coastal sightseeing tour</li>
+              <li>Water sports &amp; daily breakfast included</li>
+            </ul>
+            <div class="package-card__footer">
+              <a class="btn btn--primary" href="{{ url_for('main.contact') }}">
+                Enquire Now
+              </a>
+              <a class="text-link" href="#package-comparison">Compare Details</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="editorial-card package-card reveal" style="--reveal-delay: 70ms;">
+          <div class="package-card__media reveal-media">
+            <img
+              src="{{ url_for('static', filename='images/Kerala.jpg') }}"
+              alt="Wooden houseboat cruising the calm Kerala backwaters"
+              width="800"
+              height="450"
+              loading="lazy"
+            />
+            <span class="package-card__duration">6 Days</span>
+          </div>
+          <div class="package-card__body">
+            <div class="package-card__header">
+              <span class="package-card__dest">Alleppey &amp; Munnar, Kerala</span>
+              <span class="package-card__price">
+                &#8377;25,000
+                <span class="package-card__price-note">Approx.</span>
+              </span>
+            </div>
+            <h3 class="package-card__title">Kerala Backwaters</h3>
+            <p class="package-card__desc">
+              Relax on a traditional houseboat, explore misty tea gardens, and
+              enjoy rich local culture across lush Kerala.
+            </p>
+            <ul class="package-card__highlights">
+              <li>Overnight houseboat stay in Alleppey</li>
+              <li>Munnar tea garden visit</li>
+              <li>Hotel stay &amp; daily breakfast included</li>
+            </ul>
+            <div class="package-card__footer">
+              <a class="btn btn--primary" href="{{ url_for('main.contact') }}">
+                Enquire Now
+              </a>
+              <a class="text-link" href="#package-comparison">Compare Details</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="editorial-card package-card reveal">
+          <div class="package-card__media reveal-media">
+            <img
+              class="img-crop-top"
+              src="{{ url_for('static', filename='images/Manali.jpg') }}"
+              alt="Snow-covered hillside village in Manali, Himachal Pradesh"
+              width="800"
+              height="450"
+              loading="lazy"
+            />
+            <span class="package-card__duration">7 Days</span>
+          </div>
+          <div class="package-card__body">
+            <div class="package-card__header">
+              <span class="package-card__dest">Manali, Himachal Pradesh</span>
+              <span class="package-card__price">
+                &#8377;22,000
+                <span class="package-card__price-note">Approx.</span>
+              </span>
+            </div>
+            <h3 class="package-card__title">Manali Mountain Adventure</h3>
+            <p class="package-card__desc">
+              Experience snowy mountains, river rafting, and scenic alpine
+              valleys in the heart of Himachal Pradesh.
+            </p>
+            <ul class="package-card__highlights">
+              <li>Mountain hotel accommodation</li>
+              <li>Solang Valley excursion</li>
+              <li>River rafting &amp; daily breakfast included</li>
+            </ul>
+            <div class="package-card__footer">
+              <a class="btn btn--primary" href="{{ url_for('main.contact') }}">
+                Enquire Now
+              </a>
+              <a class="text-link" href="#package-comparison">Compare Details</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="editorial-card package-card reveal" style="--reveal-delay: 70ms;">
+          <div class="package-card__media reveal-media">
+            <img
+              src="{{ url_for('static', filename='images/Jaipur.jpg') }}"
+              alt="Illuminated royal fort and lake reflection in Rajasthan"
+              width="800"
+              height="450"
+              loading="lazy"
+            />
+            <span class="package-card__duration">6 Days</span>
+          </div>
+          <div class="package-card__body">
+            <div class="package-card__header">
+              <span class="package-card__dest">Jaipur &amp; Udaipur, Rajasthan</span>
+              <span class="package-card__price">
+                &#8377;28,000
+                <span class="package-card__price-note">Approx.</span>
+              </span>
+            </div>
+            <h3 class="package-card__title">Rajasthan Royal Tour</h3>
+            <p class="package-card__desc">
+              Visit grand forts, palaces, desert safaris, and vibrant heritage
+              markets across Jaipur and Udaipur.
+            </p>
+            <ul class="package-card__highlights">
+              <li>Heritage hotel accommodation</li>
+              <li>Fort and palace visits with desert safari</li>
+              <li>Daily breakfast included</li>
+            </ul>
+            <div class="package-card__footer">
+              <a class="btn btn--primary" href="{{ url_for('main.contact') }}">
+                Enquire Now
+              </a>
+              <a class="text-link" href="#package-comparison">Compare Details</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Package Comparison Table -->
+  <section class="section section--beige" id="package-comparison" aria-labelledby="comparison-heading">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-header__copy">
+          <span class="eyebrow">Side-by-Side Overview</span>
+          <h2 id="comparison-heading">Package Details &amp; Comparison</h2>
+          <p class="section-header__lead">
+            Compare destinations, durations, approximate prices in INR, and
+            key inclusions at a glance.
+          </p>
+        </div>
+      </div>
+
+      <div class="table-container reveal">
+        <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="package-table-caption">
+          <table class="packages-table">
+            <caption id="package-table-caption">Package Comparison</caption>
+            <thead>
+              <tr>
+                <th scope="col">Package</th>
+                <th scope="col">Destination</th>
+                <th scope="col">Number of Days</th>
+                <th scope="col">Approximate Price (INR)</th>
+                <th scope="col">Package Details</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Goa Beach Holiday</th>
+                <td data-label="Destination">Goa</td>
+                <td data-label="Number of Days">5 Days</td>
+                <td class="packages-table__price" data-label="Approximate Price (INR)">&#8377;18,000</td>
+                <td data-label="Package Details">Beach resort, sightseeing tour, water sports, breakfast</td>
+              </tr>
+              <tr>
+                <th scope="row">Kerala Backwaters</th>
+                <td data-label="Destination">Alleppey and Munnar, Kerala</td>
+                <td data-label="Number of Days">6 Days</td>
+                <td class="packages-table__price" data-label="Approximate Price (INR)">&#8377;25,000</td>
+                <td data-label="Package Details">Houseboat stay, tea garden visit, hotel, breakfast</td>
+              </tr>
+              <tr>
+                <th scope="row">Manali Mountain Adventure</th>
+                <td data-label="Destination">Manali, Himachal Pradesh</td>
+                <td data-label="Number of Days">7 Days</td>
+                <td class="packages-table__price" data-label="Approximate Price (INR)">&#8377;22,000</td>
+                <td data-label="Package Details">Mountain hotel, Solang Valley visit, river rafting, breakfast</td>
+              </tr>
+              <tr>
+                <th scope="row">Rajasthan Royal Tour</th>
+                <td data-label="Destination">Jaipur and Udaipur, Rajasthan</td>
+                <td data-label="Number of Days">6 Days</td>
+                <td class="packages-table__price" data-label="Approximate Price (INR)">&#8377;28,000</td>
+                <td data-label="Package Details">Heritage hotel, fort and palace visits, desert safari, breakfast</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
 {% endblock %}
