@@ -1,178 +1,19 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Travel Gallery</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='CSS/gallery.css') }}">
-  </head>
+{% block page_css %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/pages/gallery.css') }}" />
+{% endblock %}
 
-  <body>
-    <!-- Navigation -->
-    <nav>
-      <div class="logo">Wanderlust Travels</div>
-      <ul>
-        <li><a href="{{ url_for('main.home') }}">Home</a></li>
-        <li><a href="{{ url_for('main.destinations') }}">Destinations</a></li>
-        <li><a href="{{ url_for('main.gallery') }}" class="active">Gallery</a></li>
-        <li><a href="{{ url_for('main.packages') }}">Packages</a></li>
-        <li><a href="{{ url_for('main.contact') }}">Contact</a></li>
-      </ul>
-    </nav>
-
-    <!-- Heading -->
-    <header>
-      <h1>Travel Gallery</h1>
-      <p>Memorable captures from iconic tourist destinations</p>
-    </header>
-
-    <!-- Filter Buttons -->
-    <div class="filter-buttons">
-      <button class="filter-btn active" onclick="filterGallery('all', this)">
-        All Locations
-      </button>
-      <button class="filter-btn" onclick="filterGallery('heritage', this)">
-        Heritage
-      </button>
-      <button class="filter-btn" onclick="filterGallery('mountains', this)">
-        Mountains
-      </button>
-      <button class="filter-btn" onclick="filterGallery('beaches', this)">
-        Beaches & Lakes
-      </button>
+{% block content %}
+  <section class="page-hero" aria-labelledby="gallery-page-title">
+    <div class="container page-hero__inner">
+      <div>
+        <span class="eyebrow eyebrow--light">Travel Inspiration</span>
+        <h1 class="page-hero__title" id="gallery-page-title">Travel Gallery</h1>
+      </div>
+      <p class="page-hero__subtitle">
+        Memorable captures from iconic tourist destinations, from timeless
+        heritage architecture to snow-capped valleys and golden coastlines.
+      </p>
     </div>
+  </section>
 
-    <!-- Main Gallery -->
-    <main class="gallery-container">
-      <figure
-        class="photo-card"
-        data-category="heritage"
-        onclick="openLightbox(this)"
-      >
-        <img
-          src="https://images.unsplash.com/photo-1564507592333-c60657eea523?auto=format&fit=crop&w=800&q=80"
-          alt="Taj Mahal in Agra"
-        />
-        <figcaption>Taj Mahal, Agra – Symbol of Eternal Love</figcaption>
-      </figure>
-
-      <figure
-        class="photo-card"
-        data-category="heritage"
-        onclick="openLightbox(this)"
-      >
-        <img
-          src="{{ url_for('static', filename='images/Jaipur.jpg') }}"
-          onerror="
-            this.src =
-              'https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=800&q=80'
-          "
-          alt="Hawa Mahal in Jaipur"
-        />
-        <figcaption>Hawa Mahal, Jaipur – The Palace of Winds</figcaption>
-      </figure>
-
-      <figure
-        class="photo-card"
-        data-category="mountains"
-        onclick="openLightbox(this)"
-      >
-        <img
-          src="{{ url_for('static', filename='images/Manali.jpg') }}"
-          onerror="
-            this.src =
-              'https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=800&q=80'
-          "
-          alt="Snowy Mountains in Manali"
-        />
-        <figcaption>Solang Valley, Manali – Snow-Capped Himalayas</figcaption>
-      </figure>
-
-      <figure
-        class="photo-card"
-        data-category="beaches"
-        onclick="openLightbox(this)"
-      >
-        <img
-          src="{{ url_for('static', filename='images/Kerala.jpg') }}"
-          onerror="
-            this.src =
-              'https://images.unsplash.com/photo-1602216056096-3b40cc0c9944?auto=format&fit=crop&w=800&q=80'
-          "
-          alt="Kerala Backwaters"
-        />
-        <figcaption>Alleppey, Kerala – Serene Backwaters</figcaption>
-      </figure>
-
-      <figure
-        class="photo-card"
-        data-category="beaches"
-        onclick="openLightbox(this)"
-      >
-        <img
-          src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=800&q=80"
-          alt="Sunset at Goa Beach"
-        />
-        <figcaption>Palolem Beach, Goa – Golden Sunset Views</figcaption>
-      </figure>
-
-      <figure
-        class="photo-card"
-        data-category="mountains"
-        onclick="openLightbox(this)"
-      >
-        <img
-          src="https://images.unsplash.com/photo-1581793745862-99fde7fa73d2?auto=format&fit=crop&w=800&q=80"
-          alt="Pangong Lake in Ladakh"
-        />
-        <figcaption>Pangong Tso, Ladakh – Crystal Blue Waters</figcaption>
-      </figure>
-    </main>
-
-    <!-- Lightbox Popup -->
-    <div id="lightbox" class="lightbox" onclick="closeLightbox(event)">
-      <span class="close-btn" onclick="closeLightbox(event)">&times;</span>
-      <img id="lightbox-img" src="" alt="" />
-      <p id="lightbox-caption"></p>
-    </div>
-
-    <!-- Footer -->
-    <footer>&copy; 2026 Wanderlust Travels. All Rights Reserved.</footer>
-
-    <!-- JavaScript for Filter & Lightbox -->
-    <script>
-      function filterGallery(category, btn) {
-        document
-          .querySelectorAll(".filter-btn")
-          .forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-
-        document.querySelectorAll(".photo-card").forEach((card) => {
-          if (category === "all" || card.dataset.category === category) {
-            card.style.display = "block";
-          } else {
-            card.style.display = "none";
-          }
-        });
-      }
-
-      function openLightbox(card) {
-        const imgSrc = card.querySelector("img").src;
-        const captionText = card.querySelector("figcaption").innerText;
-
-        document.getElementById("lightbox-img").src = imgSrc;
-        document.getElementById("lightbox-caption").innerText = captionText;
-        document.getElementById("lightbox").style.display = "flex";
-      }
-
-      function closeLightbox(event) {
-        if (
-          event.target.id === "lightbox" ||
-          event.target.classList.contains("close-btn")
-        ) {
-          document.getElementById("lightbox").style.display = "none";
-        }
-      }
-    </script>
-  </body>
-</html>
+  {% endblock %}
