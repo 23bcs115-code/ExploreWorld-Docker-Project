@@ -15,6 +15,19 @@ app.config["SECRET_KEY"] = os.environ.get(
     "development-secret-key-change-before-deployment"
 )
 
+# Prevent stale browser caching of CSS/assets and reload templates automatically
+app.config["SEND_FILE_MAX_AGE_DEFAULT"] = 0
+app.config["TEMPLATES_AUTO_RELOAD"] = True
+
+
+@app.url_defaults
+def add_static_cache_buster(endpoint, values):
+    """Append file mtime to static URLs so CSS and asset changes reflect immediately."""
+    if endpoint == "static" and "filename" in values and app.static_folder:
+        file_path = os.path.join(app.static_folder, *values["filename"].split("/"))
+        if os.path.isfile(file_path):
+            values.setdefault("v", int(os.stat(file_path).st_mtime))
+
 
 # Register website page routes
 register_routes(app)
