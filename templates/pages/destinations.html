@@ -1,172 +1,208 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="Explore five unforgettable destinations around the world, from Paris to Tokyo."
-    />
-    <title>Popular Destinations | Explore the World</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='CSS/destinations.css') }}">
-  </head>
+{% extends "base.html" %}
 
-  <body>
-    <header class="site-header">
-      <div class="header-inner">
-        <div class="brand">
-          <a class="brand-name" href="{{ url_for('main.home') }}">Explore the World</a>
-          <p class="brand-tagline">Discover. Travel. Explore.</p>
-        </div>
+{% block title %}Popular Destinations | Explore the World{% endblock %}
+{% block meta_description %}Explore five unforgettable destinations around the world, from Paris and Switzerland to Bali, Agra, and Tokyo.{% endblock %}
 
-        <nav class="primary-nav" aria-label="Main navigation">
-          <a href="{{ url_for('main.home') }}">Home</a>
-          <a href="{{ url_for('main.destinations') }}" aria-current="page">Destinations</a>
-          <a href="{{ url_for('main.gallery') }}">Gallery</a>
-          <a href="{{ url_for('main.packages') }}">Packages</a>
-          <a href="{{ url_for('main.contact') }}">Contact</a>
-        </nav>
+{% block page_css %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/pages/destinations.css') }}" />
+{% endblock %}
+
+{% block content %}
+  <section class="page-hero" aria-labelledby="destinations-page-title">
+    <div class="container page-hero__inner">
+      <div>
+        <span class="eyebrow eyebrow--light">Curated Global Guide</span>
+        <h1 class="page-hero__title" id="destinations-page-title">Popular Destinations</h1>
       </div>
-    </header>
+      <p class="page-hero__subtitle">
+        Discover remarkable places, unforgettable culture, and the inspiration
+        for your next journey across five iconic destinations.
+      </p>
+    </div>
+  </section>
 
-    <section class="hero" aria-labelledby="page-title">
-      <div class="hero-inner">
-        <span class="hero-badge">Curated Global Guide</span>
-        <h1 id="page-title">Popular Destinations</h1>
-        <p>
-          Discover remarkable places, unforgettable culture, and the inspiration
-          for your next journey.
-        </p>
-      </div>
-    </section>
-
-    <main>
-      <section aria-labelledby="featured-heading">
-        <div class="section-heading">
-          <h2 id="featured-heading">Top Featured Locations</h2>
-          <span class="count-badge">5 Global Destinations</span>
+  <section class="section" aria-labelledby="featured-destinations-heading">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="section-header__copy">
+          <span class="eyebrow">05 Handpicked Locations</span>
+          <h2 id="featured-destinations-heading">Top Featured Locations</h2>
+          <p class="section-header__lead">
+            Each destination offers its own distinct rhythm of architecture,
+            landscape, and local heritage.
+          </p>
         </div>
+        <a class="text-link" href="{{ url_for('main.packages') }}">
+          Explore Holiday Packages &rarr;
+        </a>
+      </div>
 
-        <div class="destination-list">
-          <article class="destination-card">
-            <div class="card-media">
-              <img src="{{ url_for('static', filename='images/paris.jpg') }}" alt="Eiffel Tower in Paris" />
-              <span class="card-index" aria-label="Destination 1">01</span>
+      <div class="destinations-editorial">
+        <!-- 01: Full-width horizontal lead spread -->
+        <article class="editorial-card destination-card destination-card--horizontal reveal" id="paris">
+          <div class="destination-card__media reveal-media">
+            <img
+              src="{{ url_for('static', filename='images/paris.jpg') }}"
+              alt="Eiffel Tower in Paris against sunset clouds"
+              width="760"
+              height="570"
+            />
+            <span class="destination-card__index" aria-hidden="true">01</span>
+          </div>
+          <div class="destination-card__body">
+            <p class="destination-card__category">Western Europe · City &amp; Culture</p>
+            <h3 class="destination-card__title">Paris, France</h3>
+            <p class="destination-card__desc">
+              Discover the Eiffel Tower, elegant boulevards, and world-renowned
+              art and architecture in the City of Light. From riverside walks
+              along the Seine to classic café culture, Paris blends timeless
+              heritage with refined urban life.
+            </p>
+            <p class="destination-card__highlights">
+              Landmarks &middot; Art &amp; Museums &middot; French Cuisine
+            </p>
+            <div class="destination-card__footer">
+              <span class="destination-card__note">Best for Culture &amp; Architecture</span>
+              <a class="btn btn--outline" href="{{ url_for('main.packages') }}">
+                View Packages &rarr;
+              </a>
             </div>
-            <div class="card-content">
-              <p class="card-category">Western Europe · City &amp; Culture</p>
-              <h3>Paris, France</h3>
-              <p class="card-description">
-                Discover the Eiffel Tower, elegant boulevards, and
-                world-renowned art and architecture in the City of Light.
-              </p>
-              <div class="card-footer">
-                <p class="card-highlights">Landmarks · Art · Cuisine</p>
-                <a class="package-link" href="{{ url_for('main.packages') }}">View Packages →</a>
-              </div>
-            </div>
-          </article>
+          </div>
+        </article>
 
-          <article class="destination-card">
-            <div class="card-media">
-              <img src="{{ url_for('static', filename='images/bali.jpg') }}" alt="Beautiful beaches in Bali" />
-              <span class="card-index" aria-label="Destination 2">02</span>
+        <!-- 02 & 03: Two-column paired gallery cards -->
+        <div class="destinations-pair">
+          <article class="editorial-card destination-card reveal" id="bali">
+            <div class="destination-card__media reveal-media">
+              <img
+                src="{{ url_for('static', filename='images/bali.jpg') }}"
+                alt="Balinese lake temple surrounded by misty hills"
+                width="760"
+                height="500"
+                loading="lazy"
+              />
+              <span class="destination-card__index" aria-hidden="true">02</span>
             </div>
-            <div class="card-content">
-              <p class="card-category">Southeast Asia · Island Escape</p>
-              <h3>Bali, Indonesia</h3>
-              <p class="card-description">
+            <div class="destination-card__body">
+              <p class="destination-card__category">Southeast Asia · Island Escape</p>
+              <h3 class="destination-card__title">Bali, Indonesia</h3>
+              <p class="destination-card__desc">
                 Unwind among tropical beaches, peaceful temples, and lush
-                landscapes on Indonesia's much-loved island.
+                landscapes on Indonesia's much-loved island. Misty highland lakes,
+                terraced greenery, and coastal sunsets make Bali a restorative
+                retreat for every kind of traveller.
               </p>
-              <div class="card-footer">
-                <p class="card-highlights">Beaches · Temples · Nature</p>
-                <a class="package-link" href="{{ url_for('main.packages') }}">View Packages →</a>
+              <p class="destination-card__highlights">
+                Beaches &middot; Sacred Temples &middot; Tropical Nature
+              </p>
+              <div class="destination-card__footer">
+                <span class="destination-card__note">Best for Island Tranquility</span>
+                <a class="text-link" href="{{ url_for('main.packages') }}">
+                  View Packages &rarr;
+                </a>
               </div>
             </div>
           </article>
 
-          <article class="destination-card">
-            <div class="card-media">
-              <img src="{{ url_for('static', filename='images/switzerland.jpg') }}" alt="Swiss Alps mountains" />
-              <span class="card-index" aria-label="Destination 3">03</span>
+          <article class="editorial-card destination-card reveal" id="switzerland" style="--reveal-delay: 80ms;">
+            <div class="destination-card__media reveal-media">
+              <img
+                src="{{ url_for('static', filename='images/switzerland.jpg') }}"
+                alt="Alpine chalets and snowy street in Switzerland"
+                width="760"
+                height="500"
+                loading="lazy"
+              />
+              <span class="destination-card__index" aria-hidden="true">03</span>
             </div>
-            <div class="card-content">
-              <p class="card-category">Central Europe · Alpine Adventure</p>
-              <h3>Switzerland</h3>
-              <p class="card-description">
-                Take in dramatic Alpine peaks, pristine lakes, and scenic
-                villages in a landscape made for exploration.
+            <div class="destination-card__body">
+              <p class="destination-card__category">Central Europe · Alpine Adventure</p>
+              <h3 class="destination-card__title">Switzerland</h3>
+              <p class="destination-card__desc">
+                Take in dramatic Alpine peaks, pristine lakes, and scenic villages
+                in a landscape made for exploration. Whether riding panoramic
+                mountain railways or strolling through timber-framed towns,
+                Switzerland rewards unhurried discovery.
               </p>
-              <div class="card-footer">
-                <p class="card-highlights">Mountains · Lakes · Scenic Rail</p>
-                <a class="package-link" href="{{ url_for('main.packages') }}">View Packages →</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="destination-card">
-            <div class="card-media">
-  <img
-    src="{{ url_for('static', filename='images/agra.jpg') }}"
-    alt="Taj Mahal in Agra"
-    style="display: block; width: 100%; height: 100%; object-fit: cover;"
-  />
-  <span class="card-index" aria-label="Destination 4">04</span>
-</div>
-            <div class="card-content">
-              <p class="card-category">South Asia · Heritage &amp; History</p>
-              <h3>Agra, India</h3>
-              <p class="card-description">
-                Visit the magnificent Taj Mahal and experience the rich history
-                and architectural heritage of Agra.
+              <p class="destination-card__highlights">
+                Alpine Mountains &middot; Pristine Lakes &middot; Scenic Rail
               </p>
-              <div class="card-footer">
-                <p class="card-highlights">
-                  Taj Mahal · Heritage · Architecture
-                </p>
-                <a class="package-link" href="{{ url_for('main.packages') }}">View Packages →</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="destination-card">
-            <div class="card-media">
-              <img src="{{ url_for('static', filename='images/tokyo.jpg') }}" alt="Tokyo city skyline" />
-              <span class="card-index" aria-label="Destination 5">05</span>
-            </div>
-            <div class="card-content">
-              <p class="card-category">East Asia · Urban Discovery</p>
-              <h3>Tokyo, Japan</h3>
-              <p class="card-description">
-                Experience a dynamic city where contemporary neighborhoods meet
-                traditional culture and timeless local cuisine.
-              </p>
-              <div class="card-footer">
-                <p class="card-highlights">City Life · Culture · Cuisine</p>
-                <a class="package-link" href="{{ url_for('main.packages') }}">View Packages →</a>
+              <div class="destination-card__footer">
+                <span class="destination-card__note">Best for Scenic Journeys</span>
+                <a class="text-link" href="{{ url_for('main.packages') }}">
+                  View Packages &rarr;
+                </a>
               </div>
             </div>
           </article>
         </div>
-      </section>
-    </main>
 
-    <footer class="site-footer">
-      <div class="footer-inner">
-        <div class="footer-copy">
-          <p>Explore the World – Discover New Places</p>
-          <p>© 2026 Explore the World. All Rights Reserved.</p>
-        </div>
+        <!-- 04: Reversed horizontal feature -->
+        <article class="editorial-card destination-card destination-card--horizontal destination-card--reverse reveal" id="agra">
+          <div class="destination-card__media reveal-media">
+            <img
+              src="{{ url_for('static', filename='images/agra.jpg') }}"
+              alt="Taj Mahal in Agra reflected in still garden waters"
+              width="760"
+              height="570"
+              loading="lazy"
+            />
+            <span class="destination-card__index" aria-hidden="true">04</span>
+          </div>
+          <div class="destination-card__body">
+            <p class="destination-card__category">South Asia · Heritage &amp; History</p>
+            <h3 class="destination-card__title">Agra, India</h3>
+            <p class="destination-card__desc">
+              Visit the magnificent Taj Mahal and experience the rich history
+              and architectural heritage of Agra. Marble symmetry, riverside
+              gardens, and centuries-old craftsmanship stand among the world's
+              most celebrated monuments.
+            </p>
+            <p class="destination-card__highlights">
+              Taj Mahal &middot; Mughal Heritage &middot; Architecture
+            </p>
+            <div class="destination-card__footer">
+              <span class="destination-card__note">Best for Historic Wonders</span>
+              <a class="btn btn--outline" href="{{ url_for('main.packages') }}">
+                View Packages &rarr;
+              </a>
+            </div>
+          </div>
+        </article>
 
-        <nav class="footer-nav" aria-label="Footer navigation">
-          <a href="{{ url_for('main.home') }}">Home</a>
-          <a href="{{ url_for('main.destinations') }}" aria-current="page">Destinations</a>
-          <a href="{{ url_for('main.gallery') }}">Gallery</a>
-          <a href="{{ url_for('main.packages') }}">Packages</a>
-          <a href="{{ url_for('main.contact') }}">Contact</a>
-        </nav>
+        <!-- 05: Evening contrast dark editorial spread -->
+        <article class="editorial-card destination-card destination-card--horizontal destination-card--dark reveal" id="tokyo">
+          <div class="destination-card__media reveal-media">
+            <img
+              src="{{ url_for('static', filename='images/tokyo.jpg') }}"
+              alt="Illuminated multi-tiered pagoda in Tokyo at night"
+              width="760"
+              height="570"
+              loading="lazy"
+            />
+            <span class="destination-card__index" aria-hidden="true">05</span>
+          </div>
+          <div class="destination-card__body">
+            <p class="destination-card__category">East Asia · Urban Discovery</p>
+            <h3 class="destination-card__title">Tokyo, Japan</h3>
+            <p class="destination-card__desc">
+              Experience a dynamic city where contemporary neighborhoods meet
+              traditional culture and timeless local cuisine. Quiet temple
+              courtyards sit just moments away from vibrant lantern-lit alleys
+              and modern design districts.
+            </p>
+            <p class="destination-card__highlights">
+              City Life &middot; Traditional Shrines &middot; Local Cuisine
+            </p>
+            <div class="destination-card__footer">
+              <span class="destination-card__note">Best for Modern &amp; Classic Contrast</span>
+              <a class="btn btn--gold" href="{{ url_for('main.packages') }}">
+                View Packages &rarr;
+              </a>
+            </div>
+          </div>
+        </article>
       </div>
-    </footer>
-  </body>
-</html>
+    </div>
+  </section>
+{% endblock %}
