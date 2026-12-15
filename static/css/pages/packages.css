@@ -2,7 +2,7 @@
    Packages Page — Editorial Itineraries & Responsive Comparison Table
    ========================================================================== */
 
-   .pricing-note {
+.pricing-note {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -157,4 +157,160 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.85rem 1.25rem;
+}
+
+@media (max-width: 820px) {
+  .packages-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .package-card__footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .package-card__footer .btn {
+    inline-size: 100%;
+  }
+}
+
+/* Comparison Table (Container-Responsive) */
+.table-container {
+  container-type: inline-size;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-white);
+  box-shadow: var(--shadow-sm);
+}
+
+.packages-table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 0.94rem;
+}
+
+.packages-table caption {
+  padding: 1.15rem 1.35rem;
+  background-color: var(--color-white);
+  border-block-end: 1px solid var(--color-border);
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--color-forest);
+  text-align: left;
+}
+
+.packages-table th,
+.packages-table td {
+  padding: 1rem 1.2rem;
+  border-block-end: 1px solid var(--color-beige);
+  vertical-align: top;
+}
+
+.packages-table thead th {
+  background-color: var(--color-forest);
+  color: var(--color-ivory);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.packages-table tbody th {
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  font-weight: 700;
+  color: var(--color-forest);
+}
+
+.packages-table tbody tr:nth-child(even) {
+  background-color: rgb(248 246 240 / 60%);
+}
+
+.packages-table tbody tr:hover {
+  background-color: rgb(234 227 214 / 55%);
+}
+
+.packages-table__price {
+  font-weight: 700;
+  color: var(--color-forest);
+  white-space: nowrap;
+}
+
+/* Transform comparison table into accessible stacked cards below 760px container width */
+@container (width < 760px) {
+  .table-wrapper {
+    overflow: visible;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .packages-table,
+  .packages-table caption,
+  .packages-table tbody,
+  .packages-table tr,
+  .packages-table th,
+  .packages-table td {
+    display: block;
+    inline-size: 100%;
+  }
+
+  .packages-table caption {
+    margin-block-end: 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+
+  .packages-table thead {
+    display: none;
+  }
+
+  .packages-table tbody tr {
+    margin-block-end: 1rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background-color: var(--color-white);
+    box-shadow: var(--shadow-sm);
+    overflow: hidden;
+  }
+
+  .packages-table tbody tr:nth-child(even) {
+    background-color: var(--color-white);
+  }
+
+  .packages-table tbody th {
+    background-color: var(--color-forest);
+    color: var(--color-ivory);
+    padding: 0.9rem 1.15rem;
+    font-size: 1.25rem;
+  }
+
+  .packages-table tbody td {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.8rem 1.15rem;
+    border-block-end: 1px solid var(--color-beige);
+  }
+
+  .packages-table tbody td:last-child {
+    border-block-end: 0;
+  }
+
+  .packages-table tbody td::before {
+    content: attr(data-label);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-gold-dark);
+  }
 }
