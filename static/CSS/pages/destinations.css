@@ -1,3 +1,120 @@
 /* ==========================================================================
    Destinations Page — Editorial Layout
    ========================================================================== */
+
+   .destinations-editorial {
+  display: grid;
+  gap: 2.25rem;
+}
+
+.destinations-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.75rem;
+}
+
+.destination-card {
+  display: flex;
+  flex-direction: column;
+  scroll-margin-block-start: 6.5rem;
+}
+
+.destination-card--horizontal {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+}
+
+.destination-card__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: var(--color-beige);
+}
+
+.destination-card--horizontal .destination-card__media {
+  aspect-ratio: auto;
+  min-block-size: 340px;
+  block-size: 100%;
+}
+
+.destination-card__media img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  transition: transform var(--duration-slow) var(--ease-editorial);
+}
+
+.destination-card:hover .destination-card__media img {
+  transform: scale(1.04);
+}
+
+.destination-card__index {
+  position: absolute;
+  inset-block-start: 1rem;
+  inset-inline-start: 1rem;
+  display: grid;
+  place-items: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border: 1px solid rgb(198 164 106 / 75%);
+  background-color: rgb(13 31 38 / 90%);
+  color: var(--color-gold-light);
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.destination-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-inline-size: 0;
+  padding: clamp(1.5rem, 3.5vw, 2.5rem);
+}
+
+.destination-card__category {
+  margin-block: 0 0.45rem;
+  color: var(--color-gold-dark);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.destination-card__title {
+  margin-block: 0 0.75rem;
+  font-size: clamp(1.6rem, 1.3rem + 0.85vw, 2.15rem);
+}
+
+.destination-card__desc {
+  margin-block: 0 1.25rem;
+  color: var(--color-muted);
+  font-size: 0.96rem;
+  line-height: 1.72;
+}
+
+.destination-card__highlights {
+  margin-block: 0 1.5rem;
+  padding-block: 0.75rem;
+  border-block: 1px solid var(--color-beige);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-forest);
+}
+
+.destination-card__footer {
+  margin-block-start: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.25rem;
+}
+
+.destination-card__note {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--color-charcoal);
+}
