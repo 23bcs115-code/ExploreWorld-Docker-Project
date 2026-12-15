@@ -1,117 +1,25 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Travel Packages - Explore the World</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/pages/packages.css') }}">
-  </head>
+{% extends "base.html" %}
 
-  <body bgcolor="lightblue" text="black" link="navy" vlink="navy">
-    <font face="Arial">
-      <header>
-        <h1 align="center"><font color="navy">Explore the World</font></h1>
+{% block title %}Travel Packages | Explore the World{% endblock %}
+{% block meta_description %}Compare popular Indian holiday packages including Goa Beach Holiday, Kerala Backwaters, Manali Mountain Adventure, and Rajasthan Royal Tour.{% endblock %}
 
-        <nav align="center">
-          <a href="{{ url_for('main.home') }}">Home</a> |
-          <a href="{{ url_for('main.destinations') }}">Destinations</a> |
-          <a href="{{ url_for('main.gallery') }}">Gallery</a> |
-          <a href="{{ url_for('main.packages') }}">Packages</a> |
-          <a href="{{ url_for('main.contact') }}">Contact</a>
-        </nav>
+{% block page_css %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/pages/packages.css') }}" />
+{% endblock %}
 
-        <hr />
-      </header>
+{% block content %}
+  <section class="page-hero" aria-labelledby="packages-page-title">
+    <div class="container page-hero__inner">
+      <div>
+        <span class="eyebrow eyebrow--light">Curated Holidays</span>
+        <h1 class="page-hero__title" id="packages-page-title">Travel Packages</h1>
+      </div>
+      <p class="page-hero__subtitle">
+        Choose from our popular travel packages across India, thoughtfully
+        paced around coastal relaxation, serene backwaters, mountain peaks, and
+        royal heritage.
+      </p>
+    </div>
+  </section>
 
-      <main>
-        <h2 align="center"><font color="navy">Travel Packages</font></h2>
-
-        <p align="center">
-          Choose from our popular travel packages across India. Prices are
-          approximate and may vary by season.
-        </p>
-
-        <h3><font color="navy">Package 1: Goa Beach Holiday</font></h3>
-        <p>
-          Enjoy sunny beaches, old churches, water sports and tasty seafood.
-        </p>
-
-        <h3><font color="navy">Package 2: Kerala Backwaters</font></h3>
-        <p>
-          Relax on a houseboat, explore tea gardens and enjoy local culture.
-        </p>
-
-        <h3><font color="navy">Package 3: Manali Mountain Adventure</font></h3>
-        <p>Experience snowy mountains, river rafting and scenic valleys.</p>
-
-        <h3><font color="navy">Package 4: Rajasthan Royal Tour</font></h3>
-        <p>Visit grand forts, palaces, desert safaris and vibrant markets.</p>
-
-        <h3><font color="navy">Package Details</font></h3>
-
-        <table
-          border="1"
-          cellpadding="8"
-          cellspacing="0"
-          width="100%"
-          bgcolor="white"
-        >
-          <caption>
-            <b>Package Comparison</b>
-          </caption>
-
-          <tr bgcolor="lightgrey">
-            <th>Package</th>
-            <th>Destination</th>
-            <th>Number of Days</th>
-            <th>Approximate Price (INR)</th>
-            <th>Package Details</th>
-          </tr>
-
-          <tr>
-            <td>Goa Beach Holiday</td>
-            <td>Goa</td>
-            <td>5 Days</td>
-            <td>&#8377;18,000</td>
-            <td>Beach resort, sightseeing tour, water sports, breakfast</td>
-          </tr>
-
-          <tr>
-            <td>Kerala Backwaters</td>
-            <td>Alleppey and Munnar, Kerala</td>
-            <td>6 Days</td>
-            <td>&#8377;25,000</td>
-            <td>Houseboat stay, tea garden visit, hotel, breakfast</td>
-          </tr>
-
-          <tr>
-            <td>Manali Mountain Adventure</td>
-            <td>Manali, Himachal Pradesh</td>
-            <td>7 Days</td>
-            <td>&#8377;22,000</td>
-            <td>
-              Mountain hotel, Solang Valley visit, river rafting, breakfast
-            </td>
-          </tr>
-
-          <tr>
-            <td>Rajasthan Royal Tour</td>
-            <td>Jaipur and Udaipur, Rajasthan</td>
-            <td>6 Days</td>
-            <td>&#8377;28,000</td>
-            <td>
-              Heritage hotel, fort and palace visits, desert safari, breakfast
-            </td>
-          </tr>
-        </table>
-      </main>
-
-      <footer>
-        <hr />
-        <p align="center">
-          &copy; 2026 Explore the World. All rights reserved.
-        </p>
-      </footer>
-    </font>
-  </body>
-</html>
+{% endblock %}
