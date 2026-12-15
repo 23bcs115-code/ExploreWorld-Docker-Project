@@ -1,177 +1,24 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Contact Us | Explore the World</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/pages/contact.css') }}">
-  </head>
-  <body>
-    <header class="site-header">
-      <h1 class="site-title">Explore the World</h1>
-      <p class="site-tagline">
-        Discover new places. Create unforgettable memories.
+{% extends "base.html" %}
+
+{% block title %}Contact Us | Explore the World{% endblock %}
+{% block meta_description %}Have a question about destinations or travel packages? Send a message to the Explore the World team or read our frequently asked questions.{% endblock %}
+
+{% block page_css %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/pages/contact.css') }}" />
+{% endblock %}
+
+{% block content %}
+  <section class="page-hero" aria-labelledby="contact-page-title">
+    <div class="container page-hero__inner">
+      <div>
+        <span class="eyebrow eyebrow--light">Let's Plan Your Next Adventure</span>
+        <h1 class="page-hero__title" id="contact-page-title">Contact Us</h1>
+      </div>
+      <p class="page-hero__subtitle">
+        Have a question about a destination or travel package? Send us a
+        message and our team will be happy to help you plan your journey.
       </p>
-      <nav class="site-nav" aria-label="Main navigation">
-        <a href="{{ url_for('main.home') }}">Home</a> |
-        <a href="{{ url_for('main.destinations') }}">Destinations</a> |
-        <a href="{{ url_for('main.gallery') }}">Gallery</a> |
-        <a href="{{ url_for('main.packages') }}">Packages</a> |
-        <a href="{{ url_for('main.contact') }}" aria-current="page">Contact</a>
-      </nav>
-    </header>
+    </div>
+  </section>
 
-    <main class="contact-main">
-
-      <!-- Flask success and error messages -->
-      {% with messages = get_flashed_messages(with_categories=true) %}
-        {% if messages %}
-          {% for category, message in messages %}
-            <div class="flash-message {{ category }}">
-              {{ message }}
-            </div>
-          {% endfor %}
-        {% endif %}
-      {% endwith %}
-
-      <section class="contact-intro" id="contact-intro">
-        <h2>Contact Us</h2>
-        <p><strong>Let's plan your next adventure!</strong></p>
-        <p>
-          Have a question about a destination or travel package? Send us a
-          message. Our team will be happy to help you plan your journey.
-        </p>
-      </section>
-      <hr />
-
-      <section class="contact-card message-section" id="send-message">
-        <h2>Send Us a Message</h2>
-        <p>Fill in the form below and tell us how we can help.</p>
-
-        <form
-          class="contact-form"
-          action="{{ url_for('contact.submit_contact') }}"
-          method="post"
-        >
-          <p class="form-group">
-            <label for="full-name">Full Name:</label><br />
-            <input
-              type="text"
-              id="full-name"
-              name="full_name"
-              placeholder="Enter your full name"
-              required
-            />
-          </p>
-
-          <p class="form-group">
-            <label for="email">Email Address:</label><br />
-            <input
-              type="email"
-              id="email"
-              name="email"
-              placeholder="example@email.com"
-              required
-            />
-          </p>
-
-          <p class="form-group">
-            <label for="phone">Phone Number (optional):</label><br />
-            <input
-              type="tel"
-              id="phone"
-              name="phone"
-              placeholder="Enter your phone number"
-            />
-          </p>
-
-          <p class="form-group">
-            <label for="subject">What would you like to know?</label><br />
-            <select id="subject" name="subject" required>
-              <option value="">-- Select a subject --</option>
-              <option value="destinations">Tourist destinations</option>
-              <option value="packages">Travel packages</option>
-              <option value="booking">Booking enquiry</option>
-              <option value="other">Other question</option>
-            </select>
-          </p>
-
-          <p class="form-group">
-            <label for="message">Your Message:</label><br />
-            <textarea
-              id="message"
-              name="message"
-              rows="6"
-              cols="40"
-              placeholder="Write your message here..."
-              required
-            ></textarea>
-          </p>
-
-          <p class="form-actions">
-            <button class="btn btn-primary" type="submit">Send Message</button>
-            <button class="btn btn-secondary" type="reset">Clear Form</button>
-          </p>
-        </form>
-
-        <p class="form-note">
-          <small>Required fields must be completed before submitting.</small>
-        </p>
-      </section>
-      <hr />
-
-      <section class="contact-card contact-details" id="get-in-touch">
-        <h2>Get in Touch</h2>
-        <p>You can also contact us using the details below.</p>
-        <address>
-          <p>
-            <strong>Email:</strong>
-            <a href="mailto:yourteam@example.com">exploretheworld@example.com</a
-            ><br />
-            <small>Replace this with your team's email address.</small>
-          </p>
-          <p>
-            <strong>Phone:</strong>
-            <a href="tel:+910000000000">+91 88888 88888</a><br />
-            <small>Replace this with your team's contact number.</small>
-          </p>
-          <p>
-            <strong>Location:</strong> Add your team's city and address here.
-          </p>
-        </address>
-      </section>
-      <hr />
-
-      <section class="contact-card faq-section" id="faq">
-        <h2>Frequently Asked Questions</h2>
-        <details>
-          <summary>How can I know more about a destination?</summary>
-          <p>
-            Visit our Destinations page to read descriptions and view
-            photographs of popular places.
-          </p>
-        </details>
-        <details>
-          <summary>Where can I find travel package details?</summary>
-          <p>
-            Visit our Packages page to compare destinations, trip durations and
-            approximate prices.
-          </p>
-        </details>
-        <details>
-          <summary>How can I contact the team?</summary>
-          <p>
-            Use the message form above or contact us through the email and phone
-            details listed on this page.
-          </p>
-        </details>
-      </section>
-    </main>
-
-    <hr />
-    <footer class="site-footer">
-      <p>&copy; 2026 Explore the World. All rights reserved.</p>
-      <p>Thank you for exploring the world with us!</p>
-    </footer>
-  </body>
-</html>
+{% endblock %}
