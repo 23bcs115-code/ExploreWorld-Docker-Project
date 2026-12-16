@@ -53,6 +53,29 @@
         </li>
       </ul>
 
+      <div class="nav-auth">
+        {% if current_user %}
+          <span class="nav-user" title="{{ current_user.email }}">
+            Hi, {{ current_user.full_name.split()[0] }}
+          </span>
+          <form class="nav-logout-form" action="{{ url_for('auth.logout') }}" method="post">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+            <button type="submit" class="nav-auth__btn">Logout</button>
+          </form>
+        {% else %}
+          <a
+            class="primary-nav__link"
+            href="{{ url_for('auth.login') }}"
+            {% if current_endpoint == 'auth.login' %}aria-current="page"{% endif %}
+          >Login</a>
+          <a
+            class="nav-auth__cta"
+            href="{{ url_for('auth.signup') }}"
+            {% if current_endpoint == 'auth.signup' %}aria-current="page"{% endif %}
+          >Sign Up</a>
+        {% endif %}
+      </div>
+
       <button
         type="button"
         class="nav-toggle"
@@ -128,6 +151,31 @@
         >Contact</a>
       </li>
     </ul>
+
+    <div class="mobile-drawer__auth">
+      {% if current_user %}
+        <p class="mobile-drawer__user">
+          Signed in as <strong>{{ current_user.full_name }}</strong>
+        </p>
+        <form action="{{ url_for('auth.logout') }}" method="post">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+          <button type="submit" class="btn btn--outline mobile-drawer__logout">
+            Logout
+          </button>
+        </form>
+      {% else %}
+        <a
+          class="btn btn--outline mobile-drawer__auth-btn"
+          href="{{ url_for('auth.login') }}"
+          {% if current_endpoint == 'auth.login' %}aria-current="page"{% endif %}
+        >Login</a>
+        <a
+          class="btn btn--primary mobile-drawer__auth-btn"
+          href="{{ url_for('auth.signup') }}"
+          {% if current_endpoint == 'auth.signup' %}aria-current="page"{% endif %}
+        >Sign Up</a>
+      {% endif %}
+    </div>
   </nav>
 
   <div class="mobile-drawer__footer">

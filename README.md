@@ -13,7 +13,8 @@
   - **Destinations (`/destinations`)**: Curated showcase for Paris (France), Bali (Indonesia), Switzerland, Agra (India), and Tokyo (Japan) with highlights and links to holiday packages.
   - **Gallery (`/gallery`)**: Responsive photo gallery with category filtering (*All Locations*, *Heritage*, *Mountains*, *Beaches & Lakes*) and an accessible modal lightbox with keyboard navigation (`Esc`, `ArrowLeft`, `ArrowRight`) and local image fallbacks.
   - **Packages (`/packages`)**: Four curated Indian travel packages (*Goa Beach Holiday*, *Kerala Backwaters*, *Manali Mountain Adventure*, *Rajasthan Royal Tour*) with approximate INR pricing and a responsive comparison table.
-  - **Contact (`/contact`)**: Validated enquiry form (`full_name`, `email`, `phone`, `subject`, `message`) with Flask flash feedback, contact placeholder details, and an interactive FAQ accordion.
+  - **Contact (`/contact`)**: Validated enquiry form (`full_name`, `email`, `phone`, `subject`, `message`) with Flask flash feedback, prefilled details when signed in, contact placeholder details, and an interactive FAQ accordion.
+  - **Authentication (`/signup`, `/login`, `/logout`)**: SQLite-backed user registration and sign-in with Werkzeug password hashing, anti-CSRF tokens, accessible show/hide password toggles, and session-aware navigation across all pages.
 - **Reusable Jinja2 Architecture**: Shared `base.html`, `navbar.html`, `footer.html`, and `flash_messages.html` components.
 - **Accessible & Responsive Design**: Keyboard navigation, skip-to-content link, accessible mobile drawer, `:user-invalid` validation sync, `prefers-reduced-motion` support, and fluid layouts from `320px` mobile screens to desktop displays.
 
@@ -33,6 +34,7 @@
 ```text
 Simple-website-Docker/
 ├── app.py
+├── auth.py
 ├── routes.py
 ├── contact.py
 ├── requirements.txt
@@ -51,7 +53,9 @@ Simple-website-Docker/
 │       ├── destinations.html
 │       ├── gallery.html
 │       ├── packages.html
-│       └── contact.html
+│       ├── contact.html
+│       ├── login.html
+│       └── signup.html
 ├── static/
 │   ├── css/
 │   │   ├── base.css
@@ -61,7 +65,8 @@ Simple-website-Docker/
 │   │       ├── destinations.css
 │   │       ├── gallery.css
 │   │       ├── packages.css
-│   │       └── contact.css
+│   │       ├── contact.css
+│   │       └── auth.css
 │   ├── js/
 │   │   ├── main.js
 │   │   └── gallery.js

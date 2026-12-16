@@ -15,7 +15,109 @@
   background-color: var(--color-white);
 }
 
+<<<<<<< Updated upstream
 .pricing-note p {
+=======
+nav a {
+  display: inline-block;
+  padding: 8px 15px;
+  color: var(--white) !important;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  border-radius: 7px;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+nav a:hover,
+nav a:focus {
+  color: var(--navy) !important;
+  background: #ffffff;
+  transform: translateY(-1px);
+}
+
+.nav-user-badge {
+  display: inline-block;
+  padding: 8px 10px;
+  color: #e5edf7;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.nav-logout-form {
+  display: inline-block;
+  margin: 0;
+}
+
+.nav-logout-link {
+  display: inline-block;
+  padding: 8px 15px;
+  color: var(--white) !important;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 7px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.nav-logout-link:hover,
+.nav-logout-link:focus {
+  color: var(--navy) !important;
+  background: #ffffff;
+  transform: translateY(-1px);
+}
+
+/* Hide the original text separators between navigation links. */
+nav {
+  column-gap: 0;
+}
+nav a + a {
+  margin-left: 2px;
+}
+
+header hr,
+footer hr {
+  border: 0;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.2);
+  margin: 18px 0 0;
+}
+
+main {
+  padding: 34px clamp(18px, 4vw, 48px) 42px;
+  background: var(--white);
+  box-shadow: 0 10px 28px rgba(11, 31, 58, 0.07);
+}
+
+main > h2 {
+  margin: 0 0 8px;
+  color: var(--navy) !important;
+  font-size: clamp(1.8rem, 4vw, 2.25rem);
+  text-align: center;
+}
+
+main > p:first-of-type {
+  max-width: 720px;
+  margin: 0 auto 30px;
+  color: var(--muted);
+  text-align: center;
+}
+
+main > h3 {
+  margin: 24px 0 0;
+  padding: 15px 18px 5px;
+  color: var(--navy) !important;
+  background: var(--blue-soft);
+  border-left: 5px solid var(--blue);
+  border-radius: 9px 9px 0 0;
+  font-size: 1.12rem;
+}
+
+main > h3 + p {
+>>>>>>> Stashed changes
   margin: 0;
   font-size: 0.96rem;
   color: var(--color-charcoal);

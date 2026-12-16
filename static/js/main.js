@@ -135,13 +135,21 @@
     targets.forEach((el) => observer.observe(el));
   };
 
-  /* 6. Accessible Form Validation Sync (:user-invalid + ARIA + fallback) */
+  /* 6. Accessible Form Validation Sync (:user-invalid + ARIA + polite announcer) */
   const initFormValidation = () => {
-    const form = document.querySelector(".contact-form");
-    if (!form) return;
+    const forms = document.querySelectorAll(".contact-form, .auth-form");
+    if (!forms.length) return;
 
     const supportsUserInvalid = CSS.supports("selector(:user-invalid)");
     const dirtyState = new WeakMap();
+    const announcedFields = new WeakSet();
+
+    const announcer = document.createElement("div");
+    announcer.setAttribute("aria-live", "polite");
+    announcer.classList.add("visually-hidden");
+    document.body.append(announcer);
+    let announceTimer;
+    let announcedTarget;
 
     const linkError = (el, shown) => {
       const errorId = el.dataset.error;
@@ -154,8 +162,23 @@
       else el.removeAttribute("aria-describedby");
     };
 
-    const syncField = (el) => {
-      if (!el.matches?.("input, select, textarea")) return;
+    const announceFieldError = (el) => {
+      const errorEl = el.dataset.error
+        ? document.getElementById(el.dataset.error)
+        : null;
+      if (!errorEl) return;
+      const labelText = el.labels?.[0]?.textContent?.replace(/\s+/g, " ").trim() || "";
+      const message = errorEl.textContent.replace(/\s+/g, " ").trim();
+      clearTimeout(announceTimer);
+      announcer.textContent = "";
+      announcedTarget = el;
+      announceTimer = window.setTimeout(() => {
+        announcer.textContent = labelText ? `${labelText}: ${message}` : message;
+      }, 450);
+    };
+
+    const syncField = (el, shouldAnnounce = false) => {
+      if (!el.matches?.("input, select, textarea") || el.type === "hidden") return;
 
       const isInvalid = supportsUserInvalid
         ? el.matches(":user-invalid")
@@ -168,72 +191,117 @@
 
       el.setAttribute("aria-invalid", isInvalid ? "true" : "false");
       linkError(el, isInvalid);
+
+      if (isInvalid) {
+        if (shouldAnnounce && !announcedFields.has(el)) {
+          announceFieldError(el);
+          announcedFields.add(el);
+        }
+      } else {
+        announcedFields.delete(el);
+        if (announcedTarget === el) {
+          clearTimeout(announceTimer);
+          announcer.textContent = "";
+        }
+      }
     };
 
-    form.querySelectorAll("input, select, textarea").forEach((el) => {
-      el.setAttribute("aria-invalid", "false");
-    });
+    forms.forEach((form) => {
+      form
+        .querySelectorAll("input:not([type='hidden']), select, textarea")
+        .forEach((el) => {
+          el.setAttribute("aria-invalid", "false");
+        });
 
-    form.addEventListener(
-      "blur",
-      (event) => {
+      form.addEventListener(
+        "blur",
+        (event) => {
+          const el = event.target;
+          if (!el.matches?.("input, select, textarea") || el.type === "hidden") return;
+          if (!supportsUserInvalid) {
+            const state = dirtyState.get(el) || { interacted: false, showError: false };
+            if (state.interacted) state.showError = true;
+            dirtyState.set(el, state);
+          }
+          syncField(el, true);
+        },
+        true
+      );
+
+      form.addEventListener("input", (event) => {
         const el = event.target;
-        if (!el.matches?.("input, select, textarea")) return;
+        if (!el.matches?.("input, select, textarea") || el.type === "hidden") return;
         if (!supportsUserInvalid) {
           const state = dirtyState.get(el) || { interacted: false, showError: false };
-          if (state.interacted) state.showError = true;
+          state.interacted = true;
           dirtyState.set(el, state);
         }
-        syncField(el);
-      },
-      true
-    );
+        syncField(el, false);
+      });
 
-    form.addEventListener("input", (event) => {
-      const el = event.target;
-      if (!el.matches?.("input, select, textarea")) return;
-      if (!supportsUserInvalid) {
-        const state = dirtyState.get(el) || { interacted: false, showError: false };
-        state.interacted = true;
-        dirtyState.set(el, state);
-      }
-      syncField(el);
+      form.addEventListener(
+        "change",
+        (event) => {
+          const el = event.target;
+          if (!el.matches?.("select, input[type='checkbox'], input[type='radio']")) return;
+          if (!supportsUserInvalid) {
+            dirtyState.set(el, { interacted: true, showError: true });
+          }
+          syncField(el, true);
+        },
+        true
+      );
+
+      form.addEventListener(
+        "invalid",
+        (event) => {
+          const el = event.target;
+          announcedFields.add(el);
+          if (!supportsUserInvalid) {
+            dirtyState.set(el, { interacted: true, showError: true });
+          }
+          syncField(el, false);
+        },
+        true
+      );
+
+      form.addEventListener("submit", () => {
+        const submitBtn = form.querySelector("button[type='submit']");
+        if (submitBtn && form.checkValidity()) {
+          submitBtn.disabled = true;
+        }
+      });
+
+      form.addEventListener("reset", () => {
+        window.setTimeout(() => {
+          form
+            .querySelectorAll("input:not([type='hidden']), select, textarea")
+            .forEach((el) => {
+              dirtyState.delete(el);
+              announcedFields.delete(el);
+              el.classList.remove("user-invalid-fallback", "user-valid-fallback");
+              el.setAttribute("aria-invalid", "false");
+              linkError(el, false);
+            });
+        }, 0);
+      });
     });
+  };
 
-    form.addEventListener(
-      "change",
-      (event) => {
-        const el = event.target;
-        if (!el.matches?.("select")) return;
-        if (!supportsUserInvalid) {
-          dirtyState.set(el, { interacted: true, showError: true });
-        }
-        syncField(el);
-      },
-      true
-    );
+  /* 7. Accessible Password Visibility Toggles */
+  const initPasswordToggles = () => {
+    document.querySelectorAll("[data-password-toggle]").forEach((btn) => {
+      const targetId = btn.getAttribute("aria-controls");
+      const input = targetId ? document.getElementById(targetId) : null;
+      if (!input) return;
 
-    form.addEventListener(
-      "invalid",
-      (event) => {
-        const el = event.target;
-        if (!supportsUserInvalid) {
-          dirtyState.set(el, { interacted: true, showError: true });
-        }
-        syncField(el);
-      },
-      true
-    );
-
-    form.addEventListener("reset", () => {
-      window.setTimeout(() => {
-        form.querySelectorAll("input, select, textarea").forEach((el) => {
-          dirtyState.delete(el);
-          el.classList.remove("user-invalid-fallback", "user-valid-fallback");
-          el.setAttribute("aria-invalid", "false");
-          linkError(el, false);
-        });
-      }, 0);
+      btn.addEventListener("click", () => {
+        const reveal = input.type === "password";
+        input.type = reveal ? "text" : "password";
+        btn.setAttribute("aria-pressed", reveal ? "true" : "false");
+        btn.setAttribute("aria-label", reveal ? "Hide password" : "Show password");
+        btn.textContent = reveal ? "Hide" : "Show";
+      });
     });
   };
 
@@ -245,5 +313,6 @@
     initBackToTop();
     initScrollReveal();
     initFormValidation();
+    initPasswordToggles();
   });
 })();

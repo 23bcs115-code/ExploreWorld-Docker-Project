@@ -51,6 +51,14 @@
         <li>
           <a href="{{ url_for('main.contact') }}" {% if current_endpoint == 'main.contact' %}aria-current="page"{% endif %}>Contact</a>
         </li>
+        {% if not current_user %}
+          <li>
+            <a href="{{ url_for('auth.login') }}" {% if current_endpoint == 'auth.login' %}aria-current="page"{% endif %}>Login</a>
+          </li>
+          <li>
+            <a href="{{ url_for('auth.signup') }}" {% if current_endpoint == 'auth.signup' %}aria-current="page"{% endif %}>Sign Up</a>
+          </li>
+        {% endif %}
       </ul>
     </div>
 
