@@ -3,17 +3,20 @@ from flask import Flask
 
 from routes import register_routes
 from contact import contact_bp
+from auth import register_auth
 
 
 # Create the main Flask application
 app = Flask(__name__)
 
 
-# Configure secret key for flash messages
+# Configure secret key and secure session cookie defaults
 app.config["SECRET_KEY"] = os.environ.get(
     "SECRET_KEY",
     "development-secret-key-change-before-deployment"
 )
+app.config["SESSION_COOKIE_HTTPONLY"] = True
+app.config["SESSION_COOKIE_SAMESITE"] = "Lax"
 
 # Prevent stale browser caching of CSS/assets and reload templates automatically
 app.config["SEND_FILE_MAX_AGE_DEFAULT"] = 0
@@ -31,6 +34,10 @@ def add_static_cache_buster(endpoint, values):
 
 # Register website page routes
 register_routes(app)
+
+
+# Register authentication routes and user session hooks
+register_auth(app)
 
 
 # Register contact form routes

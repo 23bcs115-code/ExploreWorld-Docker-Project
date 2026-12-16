@@ -1,0 +1,168 @@
+{% extends "base.html" %}
+
+{% block title %}Log In | Explore the World{% endblock %}
+{% block meta_description %}Sign in to your Explore the World account to access your traveller profile and streamline trip enquiries.{% endblock %}
+
+{% block page_css %}
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/pages/auth.css') }}" />
+{% endblock %}
+
+{% block content %}
+  <section class="page-hero page-hero--compact" aria-labelledby="login-page-title">
+    <div class="container page-hero__inner">
+      <div>
+        <span class="eyebrow eyebrow--light">Welcome Back</span>
+        <h1 class="page-hero__title" id="login-page-title">Sign In</h1>
+      </div>
+      <p class="page-hero__subtitle">
+        Access your Explore the World profile to continue planning your next
+        journey across our destinations and packages.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="login-form-heading">
+    <div class="container auth-grid">
+      <div class="editorial-card auth-card">
+        <div class="auth-card__header">
+          <span class="eyebrow">Traveller Account</span>
+          <h2 class="auth-card__title" id="login-form-heading">Log In</h2>
+          <p class="auth-card__lead">
+            Enter the email address and password associated with your account.
+          </p>
+        </div>
+
+        <form
+          class="auth-form"
+          action="{{ url_for('auth.login') }}"
+          method="post"
+          aria-labelledby="login-form-heading"
+        >
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+          {% if next_url %}
+            <input type="hidden" name="next" value="{{ next_url }}" />
+          {% endif %}
+
+          <div class="auth-field">
+            <label class="auth-label" for="login-email">
+              Email Address <span class="required-mark" aria-hidden="true">*</span>
+            </label>
+            <span id="login-email-hint" class="field-hint">
+              Format: you@example.com
+            </span>
+            <input
+              class="auth-input"
+              type="email"
+              id="login-email"
+              name="email"
+              autocomplete="username"
+              spellcheck="false"
+              enterkeyhint="next"
+              required
+              placeholder="you@example.com"
+              value="{{ form_data.email }}"
+              aria-describedby="login-email-hint"
+              data-error="login-email-error"
+            />
+            <div id="login-email-error" class="field-error">
+              <span class="field-error__badge" role="img" aria-label="Error">!</span>
+              <span>Enter an email address in the format you@example.com.</span>
+            </div>
+          </div>
+
+          <div class="auth-field">
+            <label class="auth-label" for="login-password">
+              Password <span class="required-mark" aria-hidden="true">*</span>
+            </label>
+            <div class="password-input-wrap">
+              <input
+                class="auth-input auth-input--password"
+                type="password"
+                id="login-password"
+                name="password"
+                autocomplete="current-password"
+                enterkeyhint="done"
+                required
+                placeholder="Enter your password"
+                data-error="login-password-error"
+              />
+              <button
+                type="button"
+                class="password-toggle"
+                data-password-toggle
+                aria-controls="login-password"
+                aria-pressed="false"
+                aria-label="Show password"
+                aria-describedby="login-password-warning"
+              >
+                Show
+              </button>
+              <span id="login-password-warning" class="visually-hidden">
+                Warning: this will display your password on the screen.
+              </span>
+            </div>
+            <div id="login-password-error" class="field-error">
+              <span class="field-error__badge" role="img" aria-label="Error">!</span>
+              <span>Please enter your password.</span>
+            </div>
+          </div>
+
+          <div class="auth-checkbox-row">
+            <input
+              class="auth-checkbox"
+              type="checkbox"
+              id="login-remember"
+              name="remember"
+            />
+            <label class="auth-checkbox-label" for="login-remember">
+              Keep me signed in on this device
+            </label>
+          </div>
+
+          <div class="auth-actions">
+            <button type="submit" class="btn btn--primary auth-submit">
+              Sign In
+            </button>
+          </div>
+        </form>
+
+        <p class="auth-switch">
+          New to Explore the World?
+          <a class="text-link" href="{{ url_for('auth.signup', next=next_url) if next_url else url_for('auth.signup') }}">
+            Create an account &rarr;
+          </a>
+        </p>
+      </div>
+
+      <aside class="auth-aside" aria-label="Traveller support">
+        <div class="auth-aside__panel">
+          <span class="eyebrow eyebrow--light">Need Assistance?</span>
+          <h2 class="auth-aside__title">Plan Your Next Journey</h2>
+          <p class="auth-aside__lead">
+            Once signed in, your contact details stay ready whenever you enquire
+            about a destination or holiday package.
+          </p>
+          <ul class="auth-benefits">
+            <li>
+              <strong>Destination Guides</strong>
+              <span>Explore Europe, Southeast Asia, India, and Japan.</span>
+            </li>
+            <li>
+              <strong>Travel Gallery</strong>
+              <span>Filter heritage monuments, Himalayan peaks, and serene coastlines.</span>
+            </li>
+            <li>
+              <strong>Direct Support</strong>
+              <span>Have a question about your account or trip? Reach our team anytime.</span>
+            </li>
+          </ul>
+          <div class="auth-aside__links">
+            <a class="btn btn--gold" href="{{ url_for('main.contact') }}">
+              Contact Support
+            </a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+{% endblock %}
