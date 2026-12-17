@@ -47,52 +47,10 @@
   color: rgb(248 246 240 / 80%);
 }
 
-<<<<<<< Updated upstream
 /* Form Controls */
 .contact-form {
   display: grid;
   gap: 1.3rem;
-=======
-.nav-user-badge {
-    display: inline-block;
-    font-size: 14px;
-    font-weight: bold;
-    color: var(--navy);
-    padding: 9px 10px;
-}
-
-.nav-logout-form {
-    display: inline-block;
-    margin: 0;
-}
-
-.nav-logout-link {
-    display: inline-block;
-    font-size: 15px;
-    font-weight: bold;
-    color: var(--navy);
-    background: transparent;
-    border: 1px solid rgba(17, 59, 92, 0.25);
-    padding: 8px 14px;
-    border-radius: 7px;
-    cursor: pointer;
-    transition: background-color 0.2s, color 0.2s;
-}
-
-.nav-logout-link:hover {
-    background-color: var(--light-blue);
-}
-
-/* 3. Contact page layout */
-.contact-main {
-    width: min(1120px, calc(100% - 40px));
-    margin: 38px auto 48px;
-    display: grid;
-    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-    gap: 24px;
-    align-items: start;
-    flex: 1;
->>>>>>> Stashed changes
 }
 
 .form-field {
@@ -300,5 +258,11 @@ select.form-control {
 @media (max-width: 480px) {
   .form-actions .btn {
     inline-size: 100%;
+  }
+}
+
+@media (pointer: coarse) {
+  .form-control {
+    min-block-size: 52px;
   }
 }
